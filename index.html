@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pupitre musical V70 Android test</title><style>
+<!doctype html><html lang="fr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎼 Pupitre musical</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101827;color:#fff;font:16px system-ui}header,.controls{background:#1c2c45;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}button,.pick{background:#366a9f;color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font:inherit}button:focus-visible,.pick:focus-within{outline:3px solid #8fd6ff}.pick input{display:none}.controls{gap:14px}.pedals{display:flex;gap:14px;flex-wrap:wrap;width:100%}.pedal{flex:1 1 190px;min-height:85px;background:#284d7b;font-size:1.1rem;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}.pedal:active,.pedal.active{background:#087c70}.pedal small{display:block;font-size:.82rem;font-weight:400;margin-top:6px}.info{font-size:.94rem;color:#c9def5}#status{padding:10px;color:#d4e7ff}#view{height:calc(100dvh - 280px);min-height:230px;overflow-y:auto;overflow-x:hidden;background:#4a5565;padding:8px}#pages{display:flex;align-items:center;flex-direction:column;gap:8px}canvas{display:block;max-width:100%;height:auto;background:white}#view:fullscreen{height:100dvh;width:100vw;padding:0}#view:fullscreen #pages{gap:0}@media(max-width:600px){#view{height:58dvh}.pedal{min-height:75px}}
 .pdfslot{position:relative}.markline{position:absolute;left:0;right:0;height:0;border-top:4px dashed #f24a42;z-index:5;pointer-events:none}.markline:before{content:attr(data-label);position:absolute;top:-27px;left:3px;background:#a21d18;color:#fff;padding:3px 7px;font:bold 13px system-ui;border-radius:4px;max-width:80%;white-space:normal;overflow-wrap:anywhere}.markmode .pdfslot{cursor:crosshair}.markmode #view{outline:3px solid #ffba54;outline-offset:-3px}select{background:#243e5b;color:#fff;border:1px solid #8bb5e5;padding:11px;border-radius:8px;max-width:100%}
 /* Disposition compacte : commandes à gauche, partition à droite */
@@ -64,6 +64,7 @@ body.controls-collapsed #view{height:100%;min-width:0}
 body{background:#07111f;color:#fff}
 header,.controls{background:#071626;color:#fff}
 header strong{color:#fff;font-weight:800}
+#status:empty{display:none!important}
 #status{background:#071626;color:#fff;border-top:1px solid #6d90b5}
 button,.pick,select{background:#15558c;color:#fff;border:2px solid #91c8f6;font-weight:700}
 button:hover,.pick:hover{background:#0b4678}
@@ -166,9 +167,160 @@ body:not(.concert-mode).controls-collapsed #view:not(:fullscreen){height:auto;mi
 .scrollSpeedControl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#fff;margin:8px 0}
 .scrollSpeedControl input[type="range"]{width:100%;accent-color:#52b5fa;cursor:pointer;margin:8px 0}.scrollSpeedLimits{display:flex;justify-content:space-between;font-size:12px;color:#c9ddef}.scrollSpeedControl output{color:#8fd6ff;font-size:23px;font-weight:800;line-height:1.3}.scrollSpeedControl small{font-size:12px;font-weight:400;color:#c9ddef;line-height:1.4}
 .scrollSpeedControl input:focus-visible{outline:3px solid #8fd6ff}
-</style></head><body><button type="button" id="toggleControls" aria-label="Afficher ou masquer les commandes" aria-expanded="true" title="Afficher ou masquer les commandes">☰</button><div id="commandPanel"><header><strong>🎼 Pupitre musical V70 Android test</strong><button type="button" id="full">⛶ Plein écran</button><label class="pick">📂 Importer / actualiser les partitions<input id="folder" type="file" webkitdirectory multiple></label><label class="pick" id="androidImportLabel">📄 Importer des PDF / JSON<input id="androidFiles" type="file" accept=".pdf,.json,application/pdf,application/json" multiple></label><button type="button" id="libraryBtn">📚 Mes partitions</button><button type="button" id="nextSong">⏭ Morceau suivant</button><button type="button" id="top">Revenir en haut</button></header>
-<div class="controls"><div class="pedals"><button type="button" id="left" class="pedal">🦶 Pédale gauche<small>Un appui = revenir au repère précédent</small></button><button type="button" id="right" class="pedal">🦶 Pédale droite<small>Un appui = descendre la partition</small></button></div><div><strong id="speedout">Déplacement : ½ de l’écran</strong><br><span class="info" id="runstate">Prêt à avancer</span></div><div class="info">Clavier / AirTurn mode 2 : ↑ = repère précédent, ↓ = avancer. Échap quitte le plein écran.</div><button type="button" id="concertMode">⚙️ Passer en mode Préparation</button><button type="button" id="mark">📍 Ajouter des repères de reprise : NON</button><div id="repriseNames" aria-label="Liste des reprises"></div><button type="button" id="undo">Supprimer le dernier repère rouge</button><button type="button" id="scrollMark">🔵 Ajouter des repères de défilement : NON</button><button type="button" id="scrollUndo">Supprimer le dernier repère bleu</button><div id="scrollMarkCount" class="info">0 repère(s) de défilement</div><label class="scrollSpeedControl" for="scrollSpeed"><span>Vitesse de défilement</span><output id="scrollSpeedValue" for="scrollSpeed" aria-live="polite">1,0 s</output><input type="range" id="scrollSpeed" min="500" max="1500" step="100" value="1000" aria-label="Vitesse de défilement, durée du déplacement en secondes"><span class="scrollSpeedLimits"><span>0,5 s</span><span>1,5 s</span></span></label><button type="button" id="save">💾 Sauvegarder les paramètres</button><button type="button" id="pdfContrast" aria-label="Changer le contraste des partitions">Contraste PDF : normal</button><button type="button" id="distance">Distance : ½ écran</button><span id="markcount" class="info">0 repère(s) de reprise</span><button type="button" id="stop">↺ Revenir en haut</button></div><div id="status" role="status" aria-live="polite">Initialisation hors ligne…</div></div><div id="library" hidden><h2>📚 Mes partitions</h2><p id="libInfo">Ouvre un dossier pour afficher les partitions.</p>
-<div class="selectionTools"><button type="button" id="manageSongs">☑ Sélectionner les morceaux</button></div>
+
+/* V73 : les imports seuls dans le panneau bibliothèque ; navigation et réglages en lecture. */
+body.library-screen #full,
+body.library-screen #libraryBtn,
+body.library-screen #commandPanel header > :not(.pick),
+body.library-screen #commandPanel .controls,
+body.library-screen #toggleControls {display:block!important}
+body.library-screen:not(.controls-collapsed) #commandPanel{display:flex!important;flex-direction:column}
+body.library-screen #commandPanel header{display:flex!important}
+body.library-screen #status{display:none!important}
+body.library-screen #view{display:none!important}
+body.library-screen #library{grid-column:2;grid-row:1 / 4}
+body.library-screen.controls-collapsed #library{grid-column:1 / -1}
+body:not(.library-screen) #full,
+body:not(.library-screen) #libraryBtn {display:block!important}
+body:not(.library-screen) #commandPanel header > #manageSongs,
+body:not(.library-screen) #commandPanel header > .pick,
+body:not(.library-screen) #commandPanel header > strong,
+body:not(.library-screen) #nextSong,
+body:not(.library-screen) #top {display:none!important}
+
+/* V75 : plein ecran de l'application complete, bandeau retractable. */
+body:fullscreen{width:100vw;height:100dvh;overflow:hidden;background:#07111f}
+body:fullscreen #toggleControls{position:fixed;display:block!important;z-index:2147483647}
+body:fullscreen.controls-collapsed #commandPanel{display:none!important}
+body:fullscreen.controls-collapsed #view,
+body:fullscreen.controls-collapsed #library{grid-column:1 / -1}
+
+/* V76 : dans la bibliotheque, seuls les deux imports et le menu restent visibles. */
+body.library-screen #commandPanel header #libraryBtn,
+body.library-screen #commandPanel header #nextSong,
+body.library-screen #commandPanel header #top{display:none!important}
+body.library-screen #commandPanel header #full{display:block!important}
+
+/* V78 : nom visible dans la bibliotheque et la partition. */
+body.library-screen #commandPanel header > strong,
+body:not(.library-screen) #commandPanel header > strong{display:block!important}
+
+/* V80 : bibliotheque epuree, uniquement titre, plein ecran et imports. */
+body.library-screen #commandPanel .controls,
+body.library-screen #commandPanel #status{display:none!important}
+body.library-screen #commandPanel header > :not(strong):not(#full):not(.pick):not(#manageSongs){display:none!important}
+body.library-screen #commandPanel header > strong,
+body.library-screen #commandPanel header > #full,
+body.library-screen #commandPanel header > .pick,
+body.library-screen #commandPanel header > #manageSongs{display:block!important}
+
+/* V83 : ordre explicite des commandes de bibliotheque dans le bandeau gauche. */
+body.library-screen #commandPanel header > strong{order:0}
+body.library-screen #commandPanel header > #full{order:1}
+body.library-screen #commandPanel header > label.pick:has(#folder){order:2}
+body.library-screen #commandPanel header > #manageSongs{order:3;display:block!important;width:100%;margin-top:6px;background:#124e82;color:#fff;border:2px solid #8ac6f5}
+
+/* V84 : panneau dédié aux annotations */
+#annotationMode{display:none}
+body:not(.library-screen):not(.annotation-active) #annotationMode{display:block!important}
+#annotationBack,#annotationItems{display:none}
+body.annotation-active #commandPanel .controls,body.annotation-active #commandPanel header>*:not(strong):not(#full):not(#annotationBack):not(#annotationItems){display:none!important}
+body.annotation-active #annotationBack,body.annotation-active #annotationItems{display:block!important}
+body.annotation-active #commandPanel header{display:flex;flex-direction:column;gap:10px}
+body.annotation-active #commandPanel header #full{display:block!important}
+/* V85 : le plein ecran reste le premier bouton du bandeau, meme en annotation. */
+body.annotation-active #commandPanel header #full{order:1!important}
+body.annotation-active #commandPanel header #annotationBack{order:2!important}
+body.annotation-active #commandPanel header #annotationItems{order:3!important}
+#annotationItems{max-height:55dvh;overflow:auto;color:#fff}
+.annotation-row{display:flex;align-items:center;gap:6px;margin:7px 0;padding:7px;border:1px solid #72859a;border-radius:7px;font-size:14px}
+.annotation-row .annotation-go{flex:1;min-width:0;text-align:left;background:transparent;color:#fff;border:0;border-radius:5px;padding:8px;cursor:pointer;font:inherit}
+.annotation-row .annotation-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.annotation-row .annotation-delete{background:#9b2626;color:#000;border:0;border-radius:5px;width:30px;height:30px;min-width:30px;padding:0;cursor:pointer}
+.annotation-highlight{position:absolute;z-index:12;box-sizing:border-box;border:3px solid #e00000;background:rgba(255,0,0,.06);border-radius:3px;pointer-events:none}
+.ink-layer{position:absolute;inset:0;width:100%;height:100%;z-index:8;overflow:visible;pointer-events:none}
+body.annotation-active .ink-layer{pointer-events:auto;touch-action:none;cursor:crosshair}
+.ink-layer polyline{fill:none;stroke-width:.004;stroke-linecap:round;stroke-linejoin:round}
+
+/* V87 : mode special de placement des reperes. */
+#markerMode,#markerBack,#markerPanel{display:none}
+body:not(.library-screen):not(.annotation-active):not(.marker-active) #markerMode{display:block!important}
+body.marker-active #commandPanel header{display:flex;flex-direction:column;gap:10px}
+body.marker-active #commandPanel header > :not(strong):not(#full):not(#markerBack):not(#markerPanel){display:none!important}
+body.marker-active #commandPanel .controls,body.marker-active #commandPanel #status{display:none!important}
+body.marker-active #commandPanel header #full{display:block!important;order:1!important}
+body.marker-active #markerBack{display:block!important;order:2!important}
+body.marker-active #markerPanel{display:flex!important;flex-direction:column;gap:12px;order:3!important}
+#markerPanel .marker-group{border:1px solid #6b9ac2;background:#102a44;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}
+#markerPanel .marker-group h3{margin:0;color:white;font-size:1rem}
+#markerPanel .marker-group button{width:100%;margin:4px 0}
+#markerPanel #repriseNames{display:flex!important}
+#undo,#scrollUndo{display:none!important}
+#repriseNames .repriseRow .repriseEdit,#scrollNames .repriseRow .repriseEdit,.annotation-row .annotation-delete{color:#000!important;background:#ed4545!important;border:1px solid #a51515!important;border-radius:7px!important;font-weight:900!important;font-size:1.25rem!important;min-width:40px;min-height:38px;cursor:pointer}
+#scrollNames{display:flex;flex-direction:column;gap:5px}
+#scrollNames .repriseRow{display:flex;gap:6px;align-items:center}
+#scrollNames .repriseGo{flex:1;min-width:0;text-align:left}
+#scrollNames .repriseEdit{flex:0 0 42px;width:42px!important;margin:0!important}
+#scrollNames .repriseHint{font-size:.78rem;color:#dce7f2}
+
+/* V90: les listes de reperes sont reservees au mode Ajouter des reperes. */
+body:not(.marker-active) #repriseNames,
+body:not(.marker-active) #scrollNames{display:none!important}
+body.marker-active #markerPanel #repriseNames,
+body.marker-active #markerPanel #scrollNames{display:flex!important;flex-direction:column;gap:5px}
+/* Suppressions compactes, carrees et non extensibles. */
+#repriseNames .repriseRow .repriseEdit,
+#scrollNames .repriseRow .repriseEdit,
+.annotation-row button.annotation-delete{
+  box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;
+  min-width:34px!important;max-width:34px!important;
+  min-height:34px!important;max-height:34px!important;
+  flex:0 0 34px!important;
+  padding:0!important;margin:0!important;
+  border-radius:5px!important;
+  line-height:1!important;font-size:20px!important;
+  background:#ed4545!important;color:#000!important;
+}
+#repriseNames .repriseRow,#scrollNames .repriseRow{display:flex;align-items:center;gap:6px}
+#repriseNames .repriseRow .repriseGo,#scrollNames .repriseRow .repriseGo{flex:1 1 auto;min-width:0}
+.annotation-row span{flex:1 1 auto;min-width:0}
+
+/* V91 : les commandes et compteurs de repères restent uniquement dans le mode Ajouter des repères. */
+body:not(.marker-active) #mark,
+body:not(.marker-active) #scrollMark,
+body:not(.marker-active) #markcount,
+body:not(.marker-active) #scrollMarkCount { display:none!important; }
+
+/* V92 : la bascule manuelle reste dans le DOM pour le code existant, mais n'est plus affichee. */
+#concertMode{display:none!important}
+/* V93 : palette tactile dans le mode annotation. */
+#inkPalette{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0 14px;color:#fff;font-size:15px}
+#inkPalette .ink-swatch{display:inline-block!important;width:38px!important;height:38px!important;min-width:38px;border:2px solid #8995a6!important;border-radius:50%;padding:0;flex:none}
+#inkPalette .ink-swatch[aria-pressed="true"]{outline:3px solid #50baff;outline-offset:2px;border-color:#fff!important}
+
+/* V95 : espacement regulier des boutons du panneau Parametres. */
+#settingsSection{gap:10px!important}
+#settingsSection > button,#settingsSection > .setting-button,#settingsSection > .settings-button{margin-top:0!important;margin-bottom:0!important}
+#settingsSection > div:has(> #scrollDuration),#settingsSection > .speed-control{margin-top:0!important;margin-bottom:0!important}
+#partitionSummary{flex-shrink:0;padding:12px 10px;margin-top:auto;border-top:1px solid #6d90b5;background:#071626;color:#fff;font-size:.78rem;line-height:1.6}
+#partitionSummary[hidden]{display:none!important}
+#partitionSummary strong{display:block;font-size:.84rem;margin-bottom:5px}
+#partitionSummary .summary-line{display:flex;justify-content:space-between;gap:8px}
+#partitionSummary .summary-line b{color:#92d4ff}
+body.library-screen #partitionSummary{display:none!important}
+
+/* V1.3 : meme espacement vertical que la bibliotheque pour les boutons de tete. */
+body.annotation-active #commandPanel header,
+body.marker-active #commandPanel header{gap:6px!important}
+body.annotation-active #commandPanel header > strong,
+body.marker-active #commandPanel header > strong{order:0!important}
+body.annotation-active #commandPanel header > #full,
+body.marker-active #commandPanel header > #full{order:1!important}
+</style></head><body class="library-screen"><button type="button" id="toggleControls" aria-label="Afficher ou masquer les commandes" aria-expanded="true" title="Afficher ou masquer les commandes">☰</button><div id="commandPanel"><header><strong>🎼 Pupitre musical</strong><button type="button" id="full">⛶ Plein écran</button><label class="pick">📂 Importer / actualiser les partitions<input id="folder" type="file" webkitdirectory multiple></label><button type="button" id="manageSongs">☑ Sélectionner les morceaux</button><button type="button" id="libraryBtn">📚 Retour à la bibliothèque</button><button type="button" id="nextSong">⏭ Morceau suivant</button><button type="button" id="top">Revenir en haut</button><button type="button" id="annotationMode">✏️ Ajouter des annotations</button><button type="button" id="markerMode">📍 Ajouter des repères</button><button type="button" id="markerBack">↩ Retour</button><div id="markerPanel"><section class="marker-group"><h3>📍 Repères de reprise</h3><div id="markerReprise"></div></section><section class="marker-group"><h3>🔵 Repères de défilement</h3><div id="markerScroll"></div></section></div><button type="button" id="annotationBack">↩ Retour</button><div id="annotationItems"><div id="inkPalette" role="group" aria-label="Couleur des annotations"><span>Couleur :</span><button type="button" class="ink-swatch" data-ink-color="#c51b26" aria-label="Rouge" aria-pressed="true" title="Rouge" style="background:#c51b26"></button><button type="button" class="ink-swatch" data-ink-color="#ffffff" aria-label="Blanc" aria-pressed="false" title="Blanc" style="background:#ffffff"></button><button type="button" class="ink-swatch" data-ink-color="#000000" aria-label="Noir" aria-pressed="false" title="Noir" style="background:#000000"></button></div><strong>Annotations</strong><div id="annotationList"></div></div></header>
+<div class="controls"><div class="pedals"><button type="button" id="left" class="pedal">🦶 Pédale gauche<small>Un appui = revenir au repère précédent</small></button><button type="button" id="right" class="pedal">🦶 Pédale droite<small>Un appui = descendre la partition</small></button></div><div><strong id="speedout">Déplacement : ½ de l’écran</strong><br><span class="info" id="runstate">Prêt à avancer</span></div><div class="info">Clavier / AirTurn mode 2 : ↑ = repère précédent, ↓ = avancer. Échap quitte le plein écran.</div><button type="button" id="concertMode">⚙️ Passer en mode Préparation</button><button type="button" id="mark">📍 Ajouter des repères de reprise : NON</button><div id="repriseNames" aria-label="Liste des reprises"></div><button type="button" id="undo">Supprimer le dernier repère rouge</button><button type="button" id="scrollMark">🔵 Ajouter des repères de défilement : NON</button><button type="button" id="scrollUndo">Supprimer le dernier repère bleu</button><div id="scrollNames"></div><div id="scrollMarkCount" class="info">0 repère(s) de défilement</div><label class="scrollSpeedControl" for="scrollSpeed"><span>Vitesse de défilement</span><output id="scrollSpeedValue" for="scrollSpeed" aria-live="polite">1,0 s</output><input type="range" id="scrollSpeed" min="500" max="1500" step="100" value="1000" aria-label="Vitesse de défilement, durée du déplacement en secondes"><span class="scrollSpeedLimits"><span>0,5 s</span><span>1,5 s</span></span></label><button type="button" id="save">💾 Sauvegarder les paramètres</button><button type="button" id="pdfContrast" aria-label="Changer le contraste des partitions">Contraste PDF : normal</button><button type="button" id="distance">Distance : ½ écran</button><span id="markcount" class="info">0 repère(s) de reprise</span><button type="button" id="stop">↺ Revenir en haut</button></div><div id="status" role="status" aria-live="polite">Initialisation hors ligne…</div><div id="partitionSummary" aria-live="polite" hidden></div></div><div id="library" hidden><h2>📚 Mes partitions</h2><p id="libInfo">Ouvre un dossier pour afficher les partitions.</p>
+
 <div id="libList"></div></div><section id="selectionPage" hidden aria-label="Sélection des morceaux">
 <h2>Choisir les morceaux à afficher</h2>
 <p>Coche les morceaux à afficher dans la bibliothèque. Les autres restent disponibles dans le dossier.</p>
@@ -192,6 +344,45 @@ function setConcertMode(on){concertMode=on;markMode=false;scrollMarkMode=false;d
 $('concertMode').onclick=()=>setConcertMode(!concertMode);document.body.classList.add('concert-mode');
 $('scrollMark').onclick=()=>{if(concertMode){status.textContent='Passe en mode Préparation.';return;}scrollMarkMode=!scrollMarkMode;markMode=false;document.body.classList.toggle('markmode',scrollMarkMode);$('mark').textContent='📍 Ajouter des repères de reprise : NON';$('scrollMark').textContent='🔵 Ajouter des repères de défilement : '+(scrollMarkMode?'OUI':'NON');status.textContent=scrollMarkMode?'Clique sur la partition pour placer les repères bleus.':'Repères bleus enregistrés.';};
 $('scrollUndo').onclick=()=>{if(concertMode)return;if(!scrollMarkers.length)return;scrollMarkers.pop();persistScrollMarkers();drawMarkers();};
+
+function renameScrollMarker(marker,index){
+ const current=marker.name||'Défilement '+(index+1);
+ const entered=window.prompt('Nom du repère de défilement :',current);
+ if(entered===null)return;
+ marker.name=entered.trim().slice(0,80);
+ persistScrollMarkers();drawMarkers();
+ status.textContent='Nom du repère modifié. Pense à sauvegarder les paramètres pour mettre à jour le JSON.';
+}
+function renderScrollNames(){
+ const root=$('scrollNames');if(!root)return;root.replaceChildren();
+ if(!scrollMarkers.length)return;
+ const hint=document.createElement('span');hint.className='repriseHint';
+ hint.textContent='Cliquer : aller au repère · maintenir 700 ms : renommer · ✕ : supprimer';root.append(hint);
+ scrollMarkers.forEach((m,index)=>{
+  const row=document.createElement('div');row.className='repriseRow';
+  const btn=document.createElement('button');btn.type='button';btn.className='repriseGo';
+  btn.textContent=(m.name||'Défilement '+(index+1))+' · page '+m.page;
+  btn.title='Clic court : aller au repère. Appui long : renommer.';
+  const del=document.createElement('button');del.type='button';del.className='repriseEdit';del.textContent='✕';
+  del.title='Supprimer '+(m.name||'Défilement '+(index+1));del.setAttribute('aria-label',del.title);
+  del.addEventListener('click',()=>{
+   if(!window.confirm('Supprimer ce repère de défilement ?'))return;
+   const pos=scrollMarkers.indexOf(m);if(pos<0)return;
+   scrollMarkers.splice(pos,1);persistScrollMarkers();drawMarkers();
+   status.textContent='Repère de défilement supprimé. Pense à sauvegarder les paramètres pour mettre à jour le JSON.';
+  });
+  let timer=null,wasLong=false,startX=0,startY=0;
+  const cancel=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
+  btn.addEventListener('pointerdown',e=>{if(e.button!==0)return;wasLong=false;startX=e.clientX;startY=e.clientY;cancel();timer=setTimeout(()=>{timer=null;wasLong=true;renameScrollMarker(m,index);},700);});
+  btn.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)cancel();});
+  btn.addEventListener('pointerup',cancel);btn.addEventListener('pointercancel',cancel);btn.addEventListener('pointerleave',cancel);
+  btn.addEventListener('contextmenu',e=>{e.preventDefault();cancel();wasLong=true;renameScrollMarker(m,index);});
+  btn.addEventListener('click',e=>{if(wasLong){e.preventDefault();wasLong=false;return;}cancelMove();animateTo(markerPosition(m));});
+  row.append(btn,del);root.append(row);
+ });
+ updatePartitionSummary();
+}
+
 function persistScrollMarkers(){if(!currentFile)return;try{localStorage.setItem('scroll:'+docKey,JSON.stringify(scrollMarkers));}catch(e){}persistNamedReprises();}
 
 function pageTop(slot){return slot.el.getBoundingClientRect().top-view.getBoundingClientRect().top+view.scrollTop;}
@@ -200,12 +391,12 @@ function jumpPrevious(){if(!pdf||busy||!markers.length){status.textContent='Aucu
 function saveMarkers(){try{localStorage.setItem(docKey,JSON.stringify(markers));}catch(e){status.textContent='Repères actifs, mais enregistrement local indisponible dans ce navigateur.';}}
 function drawMarkers(){for(const slot of slots){slot.el.querySelectorAll('.markline,.scrollmarkline').forEach(x=>x.remove());}for(const m of markers){const slot=slots[m.page-1];if(!slot)continue;const line=document.createElement('div');line.className='markline';line.dataset.label='↩ '+(m.name||'REPRISE');line.style.top=(m.y*100)+'%';slot.el.append(line);}scrollMarkers.sort((a,b)=>a.page-b.page||a.y-b.y);
 scrollMarkers.forEach((m,i)=>{const slot=slots[m.page-1];if(!slot)return;const line=document.createElement('div');line.className='scrollmarkline';line.dataset.label='↓ '+(i+1);line.style.top=(m.y*100)+'%';slot.el.append(line);});
-$('scrollMarkCount').textContent=scrollMarkers.length+' repère(s) de défilement';$('markcount').textContent=markers.length+' repère(s) de reprise';renderRepriseNames();}
+$('scrollMarkCount').textContent=scrollMarkers.length+' repère(s) de défilement';$('markcount').textContent=markers.length+' repère(s) de reprise';renderRepriseNames();renderScrollNames();}
 
 function persistNamedReprises(){
  saveMarkers();
  if(!currentFile)return;
- const data={format:'pupitre-parametres-v2',pdfName:currentFile.name,pdfSize:currentFile.size,pageCount:slots.length,distance:fractions[stepIndex],scrollDuration:Number($('scrollSpeed').value),contrast:pdfContrastModes[pdfContrastIndex].name,markers:markers.map(m=>({page:m.page,y:m.y,name:m.name||''})),scrollMarkers:scrollMarkers.map(m=>({page:m.page,y:m.y})),autoCrop:{...autoCrop,safety:0.01},savedAt:Date.now()};
+ const data={format:'pupitre-parametres-v3',pdfName:currentFile.name,pdfSize:currentFile.size,pageCount:slots.length,distance:fractions[stepIndex],scrollDuration:Number($('scrollSpeed').value),contrast:pdfContrastModes[pdfContrastIndex].name,markers:markers.map(m=>({page:m.page,y:m.y,name:m.name||''})),scrollMarkers:scrollMarkers.map(m=>({page:m.page,y:m.y,name:m.name||''})),autoCrop:{...autoCrop,safety:0.01},annotations:readCurrentAnnotations(),savedAt:Date.now()};
  try{localStorage.setItem(settingsKey(currentFile),JSON.stringify(data));}catch(e){}
 }
 function renameReprise(marker,index){
@@ -220,24 +411,35 @@ function renameReprise(marker,index){
 function renderRepriseNames(){
  const root=$('repriseNames');root.replaceChildren();
  if(!markers.length)return;
- const hint=document.createElement('span');hint.className='repriseHint';hint.textContent='Cliquer sur le nom : aller au repère · maintenir 700 ms ou cliquer sur ✏️ : renommer';root.append(hint);
+ const hint=document.createElement('span');hint.className='repriseHint';hint.textContent='Clic : aller au repère · double-clic : renommer · ✕ : supprimer';root.append(hint);
  markers.forEach((m,index)=>{
   const row=document.createElement('div');row.className='repriseRow';
   const btn=document.createElement('button');btn.type='button';btn.className='repriseGo';
   btn.textContent=(m.name||'Reprise '+(index+1))+' · page '+m.page;
-  btn.title='Clic court : aller au repère. Appui long : renommer.';
+  btn.title='Clic : aller au repère. Double-clic : renommer.';
   const edit=document.createElement('button');edit.type='button';edit.className='repriseEdit';
-  edit.textContent='✏️';edit.title='Renommer '+(m.name||'Reprise '+(index+1));edit.setAttribute('aria-label',edit.title);
-  edit.addEventListener('click',()=>renameReprise(m,index));
-  let timer=null,wasLong=false,startX=0,startY=0;
-  const cancel=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
-  btn.addEventListener('pointerdown',e=>{if(e.button!==0)return;wasLong=false;startX=e.clientX;startY=e.clientY;cancel();timer=setTimeout(()=>{timer=null;wasLong=true;renameReprise(m,index);},700);});
-  btn.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)cancel();});
-  btn.addEventListener('pointerup',cancel);btn.addEventListener('pointercancel',cancel);btn.addEventListener('pointerleave',cancel);
-  btn.addEventListener('contextmenu',e=>{e.preventDefault();cancel();renameReprise(m,index);});
-  btn.addEventListener('click',e=>{if(wasLong){e.preventDefault();wasLong=false;return;}cancelMove();animateTo(markerPosition(m));});
+  edit.textContent='✕';edit.title='Supprimer '+(m.name||'Reprise '+(index+1));edit.setAttribute('aria-label',edit.title);
+  edit.addEventListener('click',()=>{
+   if(!window.confirm('Supprimer ce repère de reprise ?'))return;
+   const position=markers.indexOf(m);if(position<0)return;
+   markers.splice(position,1);persistNamedReprises();drawMarkers();
+   status.textContent='Repère de reprise supprimé. Pense à sauvegarder les paramètres pour mettre à jour le JSON.';
+  });
+  let clickTimer=null;
+  btn.addEventListener('click',e=>{
+   if(e.detail>=2){if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}return;}
+   if(clickTimer!==null)clearTimeout(clickTimer);
+   clickTimer=setTimeout(()=>{clickTimer=null;cancelMove();animateTo(markerPosition(m));},320);
+  });
+  btn.addEventListener('dblclick',e=>{
+   e.preventDefault();
+   if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}
+   renameReprise(m,index);
+  });
+  btn.addEventListener('contextmenu',e=>{e.preventDefault();if(clickTimer!==null){clearTimeout(clickTimer);clickTimer=null;}renameReprise(m,index);});
   row.append(btn,edit);root.append(row);
  });
+ updatePartitionSummary();
 }
 
 function addMarker(e){if((!markMode&&!scrollMarkMode)||concertMode||!pdf||busy)return;const slotEl=e.target.closest('.pdfslot');if(!slotEl||!pages.contains(slotEl))return;const page=Number(slotEl.dataset.page),rect=slotEl.getBoundingClientRect(),y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));if((scrollMarkMode?scrollMarkers:markers).some(m=>m.page===page&&Math.abs(m.y-y)<.012)){status.textContent='Un repère existe déjà à cet endroit.';return;}if(scrollMarkMode){scrollMarkers.push({page,y});persistScrollMarkers();}else{markers.push({page,y});markers.sort((a,b)=>a.page-b.page||a.y-b.y);saveMarkers();}drawMarkers();status.textContent=(scrollMarkMode?'Repère bleu':'Reprise')+' ajouté sur la page '+page+'.';cancelMove();animateTo(markerPosition({page,y}));}
@@ -247,7 +449,7 @@ $('distance').onclick=()=>{stepIndex=(stepIndex+1)%fractions.length;$('distance'
 pages.addEventListener('click',addMarker);left.addEventListener('click',jumpPrevious);right.addEventListener('click',advance);
 window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){if(e.target instanceof HTMLElement && (e.target.isContentEditable || ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)))return;e.preventDefault();if(e.repeat)return;if(e.key==='ArrowUp'||e.key==='ArrowLeft')jumpPrevious();else advance();}});
 $('stop').onclick=()=>{cancelMove();view.scrollTop=0;};$('top').onclick=()=>{cancelMove();view.scrollTop=0;};
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await view.requestFullscreen()}catch(e){status.textContent='Plein écran indisponible.'}};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.body.requestFullscreen()}catch(e){status.textContent='Plein écran indisponible.'}};
 // V70 : analyse conservatrice des marges laterales sur toutes les pages.
 // Les pourcentages sont relatifs a la largeur de chaque page PDF.
 let autoCrop={left:0,right:0,safety:0.01,enabled:true};
@@ -331,7 +533,7 @@ function setCropEnabled(enabled,persist=true){
   slot.rendered=false;slot.rendering=false;
  }
  lastPDFWidth=available;
- drawMarkers();observe();
+ drawMarkers();inkRender();observe();
  view.scrollTop=progress*Math.max(0,view.scrollHeight-view.clientHeight);
  if(persist&&currentFile)persistNamedReprises();
 }
@@ -339,13 +541,24 @@ function setCropEnabled(enabled,persist=true){
 async function renderSlot(slot,token){if(slot.rendered||slot.rendering||token!==generation)return;slot.rendering=true;try{const page=await pdf.getPage(slot.number);if(token!==generation)return;const vp=page.getViewport({scale:slot.scale}),ratio=Math.min(devicePixelRatio||1,2),canvas=document.createElement('canvas');const cropPx=slot.cropLeft*slot.scale;canvas.width=Math.max(1,Math.round(slot.baseWidth*slot.scale*ratio));canvas.height=Math.round(vp.height*ratio);canvas.style.width=(slot.baseWidth*slot.scale)+'px';canvas.style.height=vp.height+'px';const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);await page.render({canvasContext:ctx,viewport:vp,transform:[ratio,0,0,ratio,-cropPx*ratio,0]}).promise;if(token!==generation)return;slot.el.querySelectorAll('canvas').forEach(c=>c.remove());slot.el.prepend(canvas);slot.rendered=true;}catch(e){if(token===generation)status.textContent='Erreur de rendu page '+slot.number+': '+e.message;}finally{slot.rendering=false;}}
 function observe(){if(observer)observer.disconnect();const token=generation;observer=new IntersectionObserver(entries=>{for(const entry of entries){const slot=slots.find(x=>x.el===entry.target);if(!slot)continue;if(entry.isIntersecting){renderSlot(slot,token);}else if(slot.rendered){slot.el.querySelectorAll('canvas').forEach(c=>c.remove());slot.rendered=false;}}},{root:view,rootMargin:'800px 0px'});for(const slot of slots)observer.observe(slot.el);}
 
+function readCurrentAnnotations(){
+ const key='pupitre-annotations-v84:'+String(selectedFile||currentFile?.webkitRelativePath||currentFile?.name||'');
+ if(typeof inkFileKey!=='undefined' && inkFileKey===key)return inkRecords.map(r=>({...r}));
+ try{const records=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(records)?records:[];}catch(e){return [];}
+}
+function validSavedAnnotations(items){
+ if(!Array.isArray(items))return [];
+ return items.filter(r=>r && Number.isInteger(r.page) && r.page>=1 && r.page<=slots.length &&
+ Array.isArray(r.points) && r.points.length>=2 && r.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=1)))
+ .map(r=>({page:r.page,points:r.points,color:['#c51b26','#ffffff','#000000'].includes(r.color)?r.color:'#c51b26'}));
+}
 function jsonName(name){return name.replace(/\.pdf$/i,'')+'.json';}
 function settingsKey(file){return 'pupitre-settings-v2:'+file.name+':'+file.size+':'+file.lastModified;}
 $('save').onclick=()=>{
  if(!currentFile){status.textContent='Ouvre une partition avant de sauvegarder.';return;}
  const filename=jsonName(currentFile.name);
- const data={format:'pupitre-parametres-v2',pdfName:currentFile.name,pdfSize:currentFile.size,pageCount:slots.length,distance:fractions[stepIndex],scrollDuration:Number($('scrollSpeed').value),contrast:pdfContrastModes[pdfContrastIndex].name,markers:markers.map(m=>({page:m.page,y:m.y,name:m.name||''})),scrollMarkers:scrollMarkers.map(m=>({page:m.page,y:m.y})),autoCrop:{...autoCrop,safety:0.01}};
- try{localStorage.setItem(settingsKey(currentFile),JSON.stringify({...data,savedAt:Date.now()}));}catch(e){}
+ const data={format:'pupitre-parametres-v3',pdfName:currentFile.name,pdfSize:currentFile.size,pageCount:slots.length,distance:fractions[stepIndex],scrollDuration:Number($('scrollSpeed').value),contrast:pdfContrastModes[pdfContrastIndex].name,markers:markers.map(m=>({page:m.page,y:m.y,name:m.name||''})),scrollMarkers:scrollMarkers.map(m=>({page:m.page,y:m.y,name:m.name||''})),autoCrop:{...autoCrop,safety:0.01},annotations:readCurrentAnnotations(),savedAt:Date.now()};
+ try{localStorage.setItem(settingsKey(currentFile),JSON.stringify(data));}catch(e){}
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
@@ -367,8 +580,8 @@ $('manageSongs').addEventListener('click',()=>{draftNames=visibleNames===null?ne
 $('closeSelection').addEventListener('click',()=>{visibleNames=new Set(draftNames);try{localStorage.setItem(SONGS_KEY,JSON.stringify([...visibleNames]));status.textContent='Sélection enregistrée sur cet appareil.';}catch(e){status.textContent='Impossible de mémoriser la sélection dans ce navigateur.';}$('selectionPage').hidden=true;renderLibrary();});
 function concertKey(){return 'pupitre-v9-concert:'+folderFiles.filter(f=>/\.pdf$/i.test(f.name)).map(fileId).sort().join('|');}
 function saveConcert(){try{localStorage.setItem(concertKey(),JSON.stringify(concert));}catch(e){status.textContent='Liste de concert non enregistrée dans ce navigateur.';}}
-function showLibrary(){if(!folderFiles.length){status.textContent='Sélectionne d’abord un dossier de partitions.';return;}cancelMove();$('library').hidden=false;renderLibrary();}
-function hideLibrary(){$('library').hidden=true;}
+function showLibrary(){if(!folderFiles.length){status.textContent='Sélectionne d’abord un dossier de partitions.';return;}cancelMove();document.body.classList.add('library-screen');$('library').hidden=false;renderLibrary();}
+function hideLibrary(){$('library').hidden=true;document.body.classList.remove('library-screen');}
 function renderLibrary(){
  const list=$('libList');list.replaceChildren();
  const pdfs=visiblePDFs();
@@ -385,10 +598,6 @@ function renderLibrary(){
  if(!pdfs.length){const p=document.createElement('p');p.textContent='Aucun morceau sélectionné. Utilise « Choisir les morceaux affichés » pour en cocher.';list.append(p);}
 }
 
-// Double tap sur la partition : retour a la bibliotheque, sauf en mode placement de reperes.
-let lastTapTime=0,lastTapX=0,lastTapY=0;
-view.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||markMode||!pdf||busy||!$('library').hidden)return;const now=performance.now();if(now-lastTapTime<360&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<55){lastTapTime=0;showLibrary();}else{lastTapTime=now;lastTapX=e.clientX;lastTapY=e.clientY;}});
-view.addEventListener('dblclick',e=>{if(markMode||!pdf||busy||!$('library').hidden)return;e.preventDefault();showLibrary();});
 $('libraryBtn').onclick=showLibrary;
 $('nextSong').onclick=()=>{const pdfs=visiblePDFs(),map=new Map(pdfs.map(f=>[fileId(f),f]));const index=concert.indexOf(selectedFile),next=concert.slice(index+1).find(id=>map.has(id));if(!next){status.textContent='Fin de la liste de concert, ou aucun morceau suivant.';return;}selectedFile=next;loadPDF(map.get(next),folderFiles);hideLibrary();};
 // Les PDF et JSON sont copiés dans IndexedDB. Le dossier original reste inchangé.
@@ -433,7 +642,7 @@ async function importSelectedFiles(input){
  input.value='';
 }
 $('folder').addEventListener('change',()=>importSelectedFiles($('folder')));
-$('androidFiles').addEventListener('change',()=>importSelectedFiles($('androidFiles')));
+
 // Réouverture automatique de la dernière bibliothèque après chaque démarrage.
 (async()=>{try{
  const cached=await readLibraryCache();
@@ -453,10 +662,16 @@ async function restoreExternal(file,allFiles){
  // Une sauvegarde récente effectuée dans le lecteur prime sur l'ancien instantané du dossier.
  const data=cached&&(!external||(cached.savedAt||0)>=match.lastModified)?cached:external;
  if(!data)return false;
+ if(Array.isArray(data.annotations)){
+  const restored=validSavedAnnotations(data.annotations);
+  const annotationKey='pupitre-annotations-v84:'+String(file.webkitRelativePath||file.name);
+  try{localStorage.setItem(annotationKey,JSON.stringify(restored));}catch(e){}
+  inkFileKey=annotationKey;inkRecords=restored;inkRender();
+ }
  if(data.autoCrop && typeof data.autoCrop.enabled==='boolean')setCropEnabled(data.autoCrop.enabled,false);
- scrollMarkers=(Array.isArray(data.scrollMarkers)?data.scrollMarkers:[]).filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y}));markers=data.markers.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name.slice(0,80):''}));
+ scrollMarkers=(Array.isArray(data.scrollMarkers)?data.scrollMarkers:[]).filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name.slice(0,80):''}));markers=data.markers.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name.slice(0,80):''}));
  markers.sort((a,b)=>a.page-b.page||a.y-b.y);saveMarkers();
- if(data.format==='pupitre-parametres-v2'){
+ if(data.format==='pupitre-parametres-v2'||data.format==='pupitre-parametres-v3'){
   const i=-1; // Distance classique fixe : 1/2 écran, sans restauration du réglage ancien.
   if(i>=0){stepIndex=i;$('distance').textContent='Distance : '+labels[i]+' écran';$('speedout').textContent='Déplacement : '+labels[i]+' de l’écran';}
   if(data.scrollDuration!==undefined)setScrollDuration(data.scrollDuration);
@@ -490,7 +705,7 @@ function fitPDFToWidth(){
 function schedulePDFFit(){clearTimeout(fitTimer);fitTimer=setTimeout(fitPDFToWidth,120);}
 window.addEventListener('resize',schedulePDFFit);
 document.addEventListener('fullscreenchange',schedulePDFFit);
-async function loadPDF(f,allFiles){stepIndex=0;$('distance').textContent='Distance : ½ écran';$('speedout').textContent='Déplacement : ½ de l’écran';pdfContrastIndex=0;updatePDFContrast();currentFile=f;selectedFile=fileId(f);generation++;const token=generation;busy=true;cancelMove();if(observer)observer.disconnect();slots=[];markers=[];scrollMarkers=[];setConcertMode(true);pages.replaceChildren();status.textContent='Préparation des pages…';docKey='pupitre-v6:'+f.name+':'+f.size+':'+f.lastModified;try{if(!core)throw Error('Moteur PDF indisponible');if(pdf)await pdf.destroy();pdf=await core.getDocument({data:new Uint8Array(await f.arrayBuffer()),useSystemFonts:true}).promise;detectedCrop=await detectAutoCrop(pdf,token);autoCrop={...detectedCrop,enabled:true};updateCropButton();if(token!==generation)return;view.scrollTop=0;lastPDFWidth=Math.max(1,view.clientWidth-getPDFHorizontalPadding());for(let n=1;n<=pdf.numPages;n++){if(token!==generation)return;const page=await pdf.getPage(n),base=page.getViewport({scale:1}),cropLeft=base.width*autoCrop.left,cropWidth=base.width*(1-autoCrop.left-autoCrop.right),scale=Math.max(.1,(view.clientWidth-getPDFHorizontalPadding())/cropWidth),vp=page.getViewport({scale}),el=document.createElement('div');el.className='pdfslot';el.dataset.page=String(n);el.style.cssText='width:'+(cropWidth*scale)+'px;height:'+vp.height+'px;max-width:100%;background:white;color:#333;flex-shrink:0';el.setAttribute('aria-label','Page '+n);pages.append(el);slots.push({number:n,el,scale,baseWidth:cropWidth,originalWidth:base.width,baseHeight:base.height,cropLeft,rendered:false,rendering:false});if(n%10===0)status.textContent='Préparation '+n+'/'+pdf.numPages;}try{const raw=JSON.parse(localStorage.getItem(docKey)||'[]');if(Array.isArray(raw))markers=raw.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name:''}));}catch(e){}busy=false;drawMarkers();observe();schedulePDFFit();const external=await restoreExternal(f,allFiles);if(!scrollMarkers.length){try{const blue=JSON.parse(localStorage.getItem('scroll:'+docKey)||'[]');if(Array.isArray(blue))scrollMarkers=blue.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1);}catch(e){}}drawMarkers();status.textContent='Partition prête : '+pdf.numPages+' page(s), '+markers.length+' repère(s). '+(external?'Paramètres du morceau restaurés automatiquement.':'Aucun paramètre associé accessible (valeurs par défaut et repères locaux).');}catch(err){busy=false;status.textContent='Erreur : '+err.message;}}
+async function loadPDF(f,allFiles){stepIndex=0;$('distance').textContent='Distance : ½ écran';$('speedout').textContent='Déplacement : ½ de l’écran';pdfContrastIndex=0;updatePDFContrast();setScrollDuration(1000);currentFile=f;selectedFile=fileId(f);inkFileKey=null;inkRecords=[];generation++;const token=generation;busy=true;cancelMove();if(observer)observer.disconnect();slots=[];markers=[];scrollMarkers=[];document.getElementById('partitionSummary').hidden=true;setConcertMode(true);pages.replaceChildren();status.textContent='Préparation des pages…';docKey='pupitre-v6:'+f.name+':'+f.size+':'+f.lastModified;try{if(!core)throw Error('Moteur PDF indisponible');if(pdf)await pdf.destroy();pdf=await core.getDocument({data:new Uint8Array(await f.arrayBuffer()),useSystemFonts:true}).promise;detectedCrop=await detectAutoCrop(pdf,token);autoCrop={...detectedCrop,enabled:false};updateCropButton();if(token!==generation)return;view.scrollTop=0;lastPDFWidth=Math.max(1,view.clientWidth-getPDFHorizontalPadding());for(let n=1;n<=pdf.numPages;n++){if(token!==generation)return;const page=await pdf.getPage(n),base=page.getViewport({scale:1}),cropLeft=base.width*autoCrop.left,cropWidth=base.width*(1-autoCrop.left-autoCrop.right),scale=Math.max(.1,(view.clientWidth-getPDFHorizontalPadding())/cropWidth),vp=page.getViewport({scale}),el=document.createElement('div');el.className='pdfslot';el.dataset.page=String(n);el.style.cssText='width:'+(cropWidth*scale)+'px;height:'+vp.height+'px;max-width:100%;background:white;color:#333;flex-shrink:0';el.setAttribute('aria-label','Page '+n);pages.append(el);slots.push({number:n,el,scale,baseWidth:cropWidth,originalWidth:base.width,baseHeight:base.height,cropLeft,rendered:false,rendering:false});if(n%10===0)status.textContent='Préparation '+n+'/'+pdf.numPages;}try{const raw=JSON.parse(localStorage.getItem(docKey)||'[]');if(Array.isArray(raw))markers=raw.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name:''}));}catch(e){}busy=false;drawMarkers();observe();schedulePDFFit();const external=await restoreExternal(f,allFiles);if(!scrollMarkers.length){try{const blue=JSON.parse(localStorage.getItem('scroll:'+docKey)||'[]');if(Array.isArray(blue))scrollMarkers=blue.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1);}catch(e){}}drawMarkers();status.textContent='';}catch(err){busy=false;status.textContent='Erreur : '+err.message;}}
 
 // Sur tablette tactile, privilégier la partition. Sur PC, garder les commandes visibles.
 const toggleControls=document.getElementById('toggleControls');
@@ -500,7 +715,8 @@ function setControlsCollapsed(value){
  document.body.classList.toggle('controls-collapsed',value);
  toggleControls.setAttribute('aria-expanded',String(!value));
  toggleControls.textContent=value?'☰':'×';
- toggleControls.title=value?'Afficher les commandes':'Masquer les commandes';
+ toggleControls.title=value?'Afficher le bandeau gauche':'Masquer le bandeau gauche';
+ toggleControls.setAttribute('aria-label',toggleControls.title);
  if(typeof schedulePDFFit==='function')schedulePDFFit();
 }
 toggleControls.addEventListener('click',()=>setControlsCollapsed(!collapsedControls));
@@ -550,6 +766,13 @@ $('scrollSpeed').addEventListener('input',()=>{
  move('stop',pedalSection);
  const pedals=controls.querySelector('.pedals');if(pedals)pedalSection.append(pedals);
  ['concertMode','mark','repriseNames','undo','markcount','scrollMark','scrollUndo','scrollMarkCount'].forEach(id=>move(id,settings));
+ // V92 : les deux acces de preparation remplacent visuellement le bouton Concert/Preparation.
+ const oldMode=document.getElementById('concertMode');
+ const markerEntry=document.getElementById('markerMode');
+ const annotationEntry=document.getElementById('annotationMode');
+ if(oldMode && markerEntry && annotationEntry){
+  oldMode.before(markerEntry,annotationEntry);
+ }
  const speedControl=document.querySelector('.scrollSpeedControl');if(speedControl)settings.append(speedControl);
  const cropBtn=document.createElement('button');cropBtn.type='button';cropBtn.id='cropToggle';cropBtn.style.cssText='width:100%;padding:12px;margin:8px 0;font-weight:700;border-radius:8px';cropBtn.addEventListener('click',()=>setCropEnabled(!autoCrop.enabled));document.getElementById('pdfContrast').after(cropBtn);updateCropButton();
  move('save',settings);
@@ -557,4 +780,165 @@ $('scrollSpeed').addEventListener('input',()=>{
  const hint=Array.from(controls.children).find(el=>el.classList?.contains('info')&&el.textContent.includes('AirTurn'));
  if(hint)pedalSection.append(hint);
 })();
+
+// V84 : traits vectoriels par page, conservés dans la mémoire locale du navigateur.
+let inkEnabled=false, inkRecords=[], inkDrawing=null, inkFileKey='', inkColor='#c51b26';
+const inkNS='http://www.w3.org/2000/svg';
+const inkButton=$('annotationMode'),inkBack=$('annotationBack'),inkList=$('annotationList');
+const inkSwatches=[...document.querySelectorAll('#inkPalette .ink-swatch')];
+inkSwatches.forEach(btn=>btn.addEventListener('click',()=>{
+ inkColor=btn.dataset.inkColor;
+ inkSwatches.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+}));
+function inkKey(){return 'pupitre-annotations-v84:'+String(selectedFile||currentFile?.webkitRelativePath||currentFile?.name||'');}
+function inkSave(){if(!inkFileKey)return;try{localStorage.setItem(inkFileKey,JSON.stringify(inkRecords));}catch(e){status.textContent='Annotations non sauvegardées : mémoire du navigateur indisponible.';}}
+function inkLoad(){const key=inkKey();if(key===inkFileKey)return;inkFileKey=key;try{const data=JSON.parse(localStorage.getItem(key)||'[]');inkRecords=Array.isArray(data)?data.filter(x=>Number.isInteger(x.page)&&Array.isArray(x.points)):[];}catch(e){inkRecords=[];}inkRender();}
+function inkSetMode(enabled){inkEnabled=!!enabled&&!!currentFile;document.body.classList.toggle('annotation-active',inkEnabled);inkButton.setAttribute('aria-pressed',String(inkEnabled));if(inkEnabled){inkLoad();inkRender();} }
+inkButton.addEventListener('click',()=>{if(typeof markerSetMode==='function')markerSetMode(false);inkSetMode(true);});
+inkBack.addEventListener('click',()=>inkSetMode(false));
+function inkCrop(slot){
+ const original=Math.max(1,slot.originalWidth||slot.baseWidth||1);
+ const left=(slot.cropLeft||0)/original;
+ const width=Math.max(0.001,(slot.baseWidth||original)/original);
+ return {left,width};
+}
+function inkPoint(e,svg){
+ const r=svg.getBoundingClientRect();
+ const slot=slots.find(s=>s.el===svg.parentElement);
+ const crop=slot?inkCrop(slot):{left:0,width:1};
+ const x=Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width)));
+ const y=Math.max(0,Math.min(1,(e.clientY-r.top)/Math.max(1,r.height)));
+ return [crop.left+x*crop.width,y];
+}
+function inkDrawRecord(svg,rec){const line=document.createElementNS(inkNS,'polyline');line.setAttribute('points',rec.points.map(p=>p.join(',')).join(' '));line.setAttribute('stroke',['#c51b26','#ffffff','#000000'].includes(rec.color)?rec.color:'#c51b26');line.setAttribute('stroke-width','0.004');svg.append(line);}
+// Les rectangles sont mesures dans les coordonnees normalisees de chaque page.
+// 60 pixels CSS est une distance de depart proche de 2 cm sur un ecran standard.
+function inkBounds(rec){
+ const pts=rec.points.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]));
+ if(!pts.length)return {left:0,right:0,top:0,bottom:0};
+ return {left:Math.min(...pts.map(p=>p[0])),right:Math.max(...pts.map(p=>p[0])),top:Math.min(...pts.map(p=>p[1])),bottom:Math.max(...pts.map(p=>p[1]))};
+}
+function inkGroups(){
+ const groups=[],parent=inkRecords.map((_,i)=>i);
+ const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;};
+ for(let i=0;i<inkRecords.length;i++)for(let j=0;j<i;j++){
+  if(inkRecords[i].page!==inkRecords[j].page)continue;
+  const a=inkBounds(inkRecords[i]),b=inkBounds(inkRecords[j]);
+  const slot=slots.find(s=>s.number===inkRecords[i].page);
+  const rect=slot?.el?.getBoundingClientRect();
+  const width=Math.max(1,rect?.width||1000),height=Math.max(1,rect?.height||1400);
+  const dx=Math.max(0,a.left-b.right,b.left-a.right)*width;
+  const dy=Math.max(0,a.top-b.bottom,b.top-a.bottom)*height;
+  if(Math.hypot(dx,dy)<=60)parent[root(i)]=root(j);
+ }
+ const byRoot=new Map();
+ inkRecords.forEach((rec,i)=>{const key=root(i);if(!byRoot.has(key))byRoot.set(key,{page:rec.page,indices:[]});byRoot.get(key).indices.push(i);});
+ return [...byRoot.values()];
+}
+
+function updatePartitionSummary(){
+ const box=document.getElementById('partitionSummary');
+ if(!box)return;
+ if(!pdf||!slots.length){box.hidden=true;return;}
+ const groups=typeof inkGroups==='function'?inkGroups().length:0;
+ box.hidden=false;
+ box.innerHTML='<strong>Infos partition</strong>'+
+  '<div class="summary-line"><span>Pages</span><b>'+slots.length+'</b></div>'+
+  '<div class="summary-line"><span>Repères de reprise</span><b>'+markers.length+'</b></div>'+
+  '<div class="summary-line"><span>Repères de défilement</span><b>'+scrollMarkers.length+'</b></div>'+
+  '<div class="summary-line"><span>Annotations</span><b>'+groups+'</b></div>';
+}
+
+let inkHighlightBox=null,inkHighlightTimer=null;
+function inkRender(){
+ for(const slot of slots){let svg=slot.el.querySelector(':scope > .ink-layer');if(!svg){svg=document.createElementNS(inkNS,'svg');svg.classList.add('ink-layer');svg.setAttribute('viewBox','0 0 1 1');svg.setAttribute('preserveAspectRatio','none');slot.el.append(svg);
+ svg.addEventListener('pointerdown',e=>{if(!inkEnabled||!currentFile||e.button!==0)return;e.preventDefault();e.stopPropagation();inkDrawing={page:slot.number,color:inkColor,points:[inkPoint(e,svg)]};svg.setPointerCapture(e.pointerId);inkRender();});
+ svg.addEventListener('pointermove',e=>{if(!inkDrawing||inkDrawing.page!==slot.number)return;e.preventDefault();inkDrawing.points.push(inkPoint(e,svg));const line=svg.lastElementChild;if(line&&line.dataset.drawing==='yes')line.setAttribute('points',inkDrawing.points.map(p=>p.join(',')).join(' '));});
+ const finish=e=>{if(!inkDrawing||inkDrawing.page!==slot.number)return;e.preventDefault();if(inkDrawing.points.length===1){const [x,y]=inkDrawing.points[0];inkDrawing.points.push([Math.min(1,x+.001),y]);}inkRecords.push(inkDrawing);inkDrawing=null;inkSave();inkRender();};
+ svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+ }
+ const crop=inkCrop(slot);svg.setAttribute('viewBox',`${crop.left} 0 ${crop.width} 1`);
+svg.replaceChildren();for(const rec of inkRecords.filter(x=>x.page===slot.number))inkDrawRecord(svg,rec);
+ if(inkDrawing&&inkDrawing.page===slot.number){const line=document.createElementNS(inkNS,'polyline');line.dataset.drawing='yes';line.setAttribute('stroke',inkDrawing.color);line.setAttribute('points',inkDrawing.points.map(p=>p.join(',')).join(' '));svg.append(line);}
+ }
+ // Regroupement automatique par proximite spatiale, sans modifier les traits enregistres.
+ inkList.replaceChildren();
+ const groups=inkGroups();
+ groups.forEach((group,i)=>{
+  const row=document.createElement('div');row.className='annotation-row';
+  const label=document.createElement('button');label.type='button';label.className='annotation-go';
+  label.textContent='Page '+group.page+' · Annotation '+(i+1)+(group.indices.length>1?' ('+group.indices.length+' traits)':'');
+  label.title='Aller à cette annotation';
+  label.setAttribute('aria-label','Aller à annotation '+(i+1)+' page '+group.page);
+  label.addEventListener('click',()=>{
+   const slot=slots.find(s=>s.number===group.page);
+   if(!slot||!slot.el)return;
+   const bounds=group.indices.map(index=>inkBounds(inkRecords[index]));
+   const crop=inkCrop(slot);const left=Math.max(0,Math.min(1,(Math.min(...bounds.map(b=>b.left))-crop.left)/crop.width));
+   const right=Math.max(0,Math.min(1,(Math.max(...bounds.map(b=>b.right))-crop.left)/crop.width));
+   const top=Math.max(0,Math.min(...bounds.map(b=>b.top)));
+   const bottom=Math.min(1,Math.max(...bounds.map(b=>b.bottom)));
+   cancelMove();
+   // Afficher l'annotation légèrement sous le haut de la zone de lecture.
+   const target=pageTop(slot)+top*slot.el.clientHeight-Math.min(90,view.clientHeight*.12);
+   view.scrollTop=Math.max(0,Math.min(view.scrollHeight-view.clientHeight,target));
+   // Encadrer l'ensemble des traits de l'annotation pendant trois secondes.
+   if(inkHighlightTimer!==null)clearTimeout(inkHighlightTimer);
+   if(inkHighlightBox)inkHighlightBox.remove();
+   const box=document.createElement('div');box.className='annotation-highlight';
+   const pad=8,w=slot.el.clientWidth,h=slot.el.clientHeight;
+   const x1=Math.max(0,left*w-pad),y1=Math.max(0,top*h-pad);
+   const x2=Math.min(w,right*w+pad),y2=Math.min(h,bottom*h+pad);
+   box.style.left=x1+'px';box.style.top=y1+'px';
+   box.style.width=Math.max(20,x2-x1)+'px';box.style.height=Math.max(20,y2-y1)+'px';
+   slot.el.append(box);inkHighlightBox=box;
+   inkHighlightTimer=setTimeout(()=>{box.remove();if(inkHighlightBox===box)inkHighlightBox=null;inkHighlightTimer=null;},3000);
+  });
+  const del=document.createElement('button');del.type='button';del.textContent='✕';del.classList.add('annotation-delete');del.title='Supprimer cette annotation';
+  del.setAttribute('aria-label','Supprimer annotation '+(i+1)+' et ses '+group.indices.length+' traits');
+  del.addEventListener('click',()=>{const removed=new Set(group.indices);inkRecords=inkRecords.filter((_,index)=>!removed.has(index));inkSave();inkRender();});
+  row.append(label,del);inkList.append(row);
+ });
+ if(!inkRecords.length)inkList.textContent='Aucune annotation.';
+ updatePartitionSummary();
+}
+// L'observateur conserve les calques même après la reconstruction des pages PDF.
+let inkRefreshPending=false;
+new MutationObserver(()=>{if(inkRefreshPending)return;inkRefreshPending=true;requestAnimationFrame(()=>{inkRefreshPending=false;if(!currentFile)return;inkLoad();const count=slots.filter(x=>x.el&&!x.el.querySelector(':scope > .ink-layer')).length;if(count)inkRender();});}).observe(pages,{childList:true,subtree:false});
+
+// V87 : on deplace les commandes existantes sans les dupliquer, pour conserver leurs evenements.
+const markerModeButton=$('markerMode'),markerBackButton=$('markerBack');
+let markerActive=false,markerPreviousConcert=true;
+const markerPositions=[];
+function markerSetMode(enabled){
+ enabled=!!enabled&&!!currentFile;
+ if(enabled===markerActive)return;
+ if(enabled){
+  inkSetMode(false);
+  markerPreviousConcert=concertMode;
+  setConcertMode(false);
+  const groups=[['markerReprise',['mark','repriseNames','undo','markcount']],['markerScroll',['scrollMark','scrollNames','scrollUndo','scrollMarkCount']]];
+  for(const [target,ids] of groups)for(const id of ids){
+   const el=$(id);if(!el)continue;
+   const placeholder=document.createComment('marker-position-'+id);
+   el.parentNode.insertBefore(placeholder,el);
+   markerPositions.push({el,placeholder});$(target).append(el);
+  }
+ }else{
+  markMode=false;scrollMarkMode=false;document.body.classList.remove('markmode');
+  for(const {el,placeholder} of markerPositions.splice(0)){
+   placeholder.parentNode?.insertBefore(el,placeholder);placeholder.remove();
+  }
+  setConcertMode(markerPreviousConcert);
+ }
+ markerActive=enabled;
+ document.body.classList.toggle('marker-active',enabled);
+ markerModeButton.setAttribute('aria-pressed',String(enabled));
+}
+markerModeButton.addEventListener('click',()=>markerSetMode(true));
+markerBackButton.addEventListener('click',()=>markerSetMode(false));
+$('libraryBtn').addEventListener('click',()=>markerSetMode(false));
+
+// Sortie du mode annotation lors du retour à la bibliothèque.
+$('libraryBtn').addEventListener('click',()=>inkSetMode(false));
 </script></body></html>
