@@ -144,7 +144,7 @@ body.concert-mode #mark,body.concert-mode #undo,body.concert-mode #scrollMark,bo
 #commandPanel header #full{order:1!important;display:block!important;position:static!important;width:100%!important;flex:none!important;margin:0 0 5px!important;background:#176a8d!important;border:2px solid #a9e5ff!important}
 #commandPanel header .pick{order:2!important}
 #commandPanel header #libraryBtn{order:3!important}
-#commandPanel header #nextSong{order:4!important}
+#commandPanel header #nextSong{order:2!important}
 #commandPanel header #top{order:5!important}
 
 /* Masquer le panneau des commandes sans désactiver les pédales ni le clavier. */
@@ -251,9 +251,9 @@ body.marker-active #commandPanel .controls,body.marker-active #commandPanel #sta
 body.marker-active #commandPanel header #full{display:block!important;order:1!important}
 body.marker-active #markerBack{display:block!important;order:2!important}
 body.marker-active #markerPanel{display:flex!important;flex-direction:column;gap:12px;order:3!important}
-#markerPanel .marker-group{border:1px solid #6b9ac2;background:#102a44;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}
-#markerPanel .marker-group h3{margin:0;color:white;font-size:1rem}
-#markerPanel .marker-group button{width:100%;margin:4px 0}
+#markerPanel .marker-group{border:1px solid #6b9ac2;background:#102a44;border-radius:10px;padding:10px 7px;display:flex;flex-direction:column;gap:7px;min-width:0}
+#markerPanel .marker-group h3{margin:0 0 3px;color:#fff;font-size:.88rem;line-height:1.25;border-bottom:1px solid #6b9ac2;padding-bottom:6px}
+#markerPanel .marker-group button{width:100%;margin:0}
 #markerPanel #repriseNames{display:flex!important}
 #undo,#scrollUndo{display:none!important}
 #repriseNames .repriseRow .repriseEdit,#scrollNames .repriseRow .repriseEdit,.annotation-row .annotation-delete{color:#000!important;background:#ed4545!important;border:1px solid #a51515!important;border-radius:7px!important;font-weight:900!important;font-size:1.25rem!important;min-width:40px;min-height:38px;cursor:pointer}
@@ -318,8 +318,154 @@ body.annotation-active #commandPanel header > strong,
 body.marker-active #commandPanel header > strong{order:0!important}
 body.annotation-active #commandPanel header > #full,
 body.marker-active #commandPanel header > #full{order:1!important}
-</style></head><body class="library-screen"><button type="button" id="toggleControls" aria-label="Afficher ou masquer les commandes" aria-expanded="true" title="Afficher ou masquer les commandes">☰</button><div id="commandPanel"><header><strong>🎼 Pupitre musical</strong><button type="button" id="full">⛶ Plein écran</button><label class="pick">📂 Importer / actualiser les partitions<input id="folder" type="file" webkitdirectory multiple></label><label class="pick" title="Pour iPhone, iPad, Android ou tout appareil sans sélection de dossier">📄 Importer des fichiers PDF / JSON<input id="mobileFiles" type="file" accept=".pdf,.json,application/pdf,application/json" multiple></label><button type="button" id="manageSongs">☑ Sélectionner les morceaux</button><button type="button" id="libraryBtn">📚 Retour à la bibliothèque</button><button type="button" id="nextSong">⏭ Morceau suivant</button><button type="button" id="top">Revenir en haut</button><button type="button" id="annotationMode">✏️ Ajouter des annotations</button><button type="button" id="markerMode">📍 Ajouter des repères</button><button type="button" id="markerBack">↩ Retour</button><div id="markerPanel"><section class="marker-group"><h3>📍 Repères de reprise</h3><div id="markerReprise"></div></section><section class="marker-group"><h3>🔵 Repères de défilement</h3><div id="markerScroll"></div></section></div><button type="button" id="annotationBack">↩ Retour</button><div id="annotationItems"><div id="inkPalette" role="group" aria-label="Couleur des annotations"><span>Couleur :</span><button type="button" class="ink-swatch" data-ink-color="#c51b26" aria-label="Rouge" aria-pressed="true" title="Rouge" style="background:#c51b26"></button><button type="button" class="ink-swatch" data-ink-color="#ffffff" aria-label="Blanc" aria-pressed="false" title="Blanc" style="background:#ffffff"></button><button type="button" class="ink-swatch" data-ink-color="#000000" aria-label="Noir" aria-pressed="false" title="Noir" style="background:#000000"></button></div><strong>Annotations</strong><div id="annotationList"></div></div></header>
-<div class="controls"><div class="pedals"><button type="button" id="left" class="pedal">🦶 Pédale gauche<small>Un appui = revenir au repère précédent</small></button><button type="button" id="right" class="pedal">🦶 Pédale droite<small>Un appui = descendre la partition</small></button></div><div><strong id="speedout">Déplacement : ½ de l’écran</strong><br><span class="info" id="runstate">Prêt à avancer</span></div><div class="info">Clavier / AirTurn mode 2 : ↑ = repère précédent, ↓ = avancer. Échap quitte le plein écran.</div><button type="button" id="concertMode">⚙️ Passer en mode Préparation</button><button type="button" id="mark">📍 Ajouter des repères de reprise : NON</button><div id="repriseNames" aria-label="Liste des reprises"></div><button type="button" id="undo">Supprimer le dernier repère rouge</button><button type="button" id="scrollMark">🔵 Ajouter des repères de défilement : NON</button><button type="button" id="scrollUndo">Supprimer le dernier repère bleu</button><div id="scrollNames"></div><div id="scrollMarkCount" class="info">0 repère(s) de défilement</div><label class="scrollSpeedControl" for="scrollSpeed"><span>Vitesse de défilement</span><output id="scrollSpeedValue" for="scrollSpeed" aria-live="polite">1,0 s</output><input type="range" id="scrollSpeed" min="500" max="1500" step="100" value="1000" aria-label="Vitesse de défilement, durée du déplacement en secondes"><span class="scrollSpeedLimits"><span>0,5 s</span><span>1,5 s</span></span></label><button type="button" id="save">💾 Sauvegarder les paramètres</button><button type="button" id="pdfContrast" aria-label="Changer le contraste des partitions">Contraste PDF : normal</button><button type="button" id="distance">Distance : ½ écran</button><span id="markcount" class="info">0 repère(s) de reprise</span><button type="button" id="stop">↺ Revenir en haut</button></div><div id="status" role="status" aria-live="polite">Initialisation hors ligne…</div><div id="partitionSummary" aria-live="polite" hidden></div></div><div id="library" hidden><h2>📚 Mes partitions</h2><p id="libInfo">Ouvre un dossier pour afficher les partitions.</p>
+
+/* V1.6.2 : respecter l'etat masque du bouton, meme avec les regles !important du panneau */
+body.library-screen #commandPanel header > #manageSongs[hidden]{display:none!important}
+/* Noms des dossiers agrandis pour une lecture plus facile */
+#libList .folderTile:not(.folderAdd) .folderOpen > span:not(.folderIcon){font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.25;color:#071626;text-align:center}
+@media(max-width:650px){#libList .folderTile:not(.folderAdd) .folderOpen > span:not(.folderIcon){font-size:22px}}
+
+body.library-screen #commandPanel header > #refreshSongs[hidden],body.library-screen #commandPanel header > label.pick[hidden]{display:none!important}
+body.library-screen #commandPanel header > #refreshSongs:not([hidden]){display:block!important;order:3;background:#175b8e;color:white;border:2px solid #8ac7ed;border-radius:7px;padding:10px;font-weight:700;width:100%;text-align:left}
+
+body.library-screen #commandPanel header > #backFolders[hidden]{display:none!important}
+body.library-screen #commandPanel header > #backFolders:not([hidden]){display:block!important;order:1!important;width:100%;padding:10px;text-align:left;background:#175b8e;color:white;border:2px solid #8ac7ed;border-radius:7px;font-weight:700}
+
+body.library-screen #commandPanel header > #backFolders#backFolders#backFolders:not([hidden]){display:block!important;order:2!important;width:100%;margin-top:6px}
+
+#libList .songRow{display:flex;align-items:stretch;gap:12px;width:100%;min-width:0}
+#libList .songRow .songTile{flex:1;min-width:0;width:auto}
+#libList .songNumber{display:flex;align-items:center;justify-content:center;flex:0 0 90px;min-width:0;background:#218443;color:white;border:3px solid #166735;border-radius:14px;font-size:clamp(30px,2.8vw,42px);font-weight:800;box-shadow:0 2px 6px #0003}
+@media(max-width:600px){#libList .songRow{gap:8px}#libList .songNumber{flex-basis:58px;font-size:28px}}
+#reorderSongs{display:block;margin:10px 0 14px;padding:12px 20px;background:#176b42;color:white;border:0;border-radius:10px;font-size:22px;font-weight:700;cursor:pointer}
+#reorderSongs[hidden]{display:none!important}
+#libList .reorderActive{cursor:grab;touch-action:none;user-select:none}
+#libList .reorderActive .songTile{pointer-events:none}
+body.library-screen #commandPanel header > #reorderSongs[hidden]{display:none!important}
+body.library-screen #commandPanel header > #reorderSongs#reorderSongs#reorderSongs:not([hidden]){display:block!important;order:2!important;width:100%;margin-top:6px;background:#175b8e;color:#fff;border:2px solid #8ac7ed;border-radius:7px;padding:10px;text-align:left;font-weight:700;font-size:14px!important;font-family:Arial,sans-serif!important;line-height:normal!important}
+
+/* V1.6.34 - Espacement uniforme des boutons dans tous les modes */
+#commandPanel header, #commandPanel .controls, #commandPanel .pedals {gap:7px!important;}
+#commandPanel header > button:not([hidden]), #commandPanel header > .pick:not([hidden]),
+#commandPanel .controls > button:not([hidden]), #commandPanel .controls > .pick:not([hidden]),
+#settingsSection > button:not([hidden]), #settingsSection > .setting-button:not([hidden]),
+#settingsSection > .settings-button:not([hidden]) {margin-top:0!important;margin-bottom:0!important;}
+#settingsSection {gap:7px!important;}
+#settingsSection > button + button {margin-top:0!important;}
+body.library-screen #commandPanel header > #backFolders:not([hidden]),
+body.library-screen #commandPanel header > #manageSongs:not([hidden]),
+body.library-screen #commandPanel header > #organizeSongs:not([hidden]),
+body.library-screen #commandPanel header > #reorderSongs:not([hidden]) {margin-top:0!important;margin-bottom:0!important;}
+
+/* V1.6.50: espacement entre le dernier bouton et Parametres. */
+body:not(.library-screen):not(.marker-active):not(.annotation-active) #commandPanel header {padding-bottom:0!important;}
+body:not(.library-screen):not(.marker-active):not(.annotation-active) #commandPanel .controls {padding-top:6px!important;}
+
+/* V1.6.53 : respiration au-dessus du compteur des reperes de defilement. */
+body.marker-active #markerScroll #scrollMarkCount{margin-top:12px!important;}
+</style><style id="folderStyles">
+#libList:has(.folderTile){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.folderTile{position:relative;aspect-ratio:1;min-width:0;background:#fff;border:1px solid #cbd5e1;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#182d48;box-shadow:0 2px 8px #0001;font:600 16px system-ui;cursor:pointer}
+.folderOpen{background:transparent;border:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:inherit;font:inherit;overflow-wrap:anywhere;padding:16px;cursor:pointer}
+.folderIcon{font-size:clamp(35px,5vw,70px);line-height:1}.folderMenu{position:absolute;top:5px;right:5px;border:0;background:transparent;border-radius:8px;font-size:24px;padding:2px 10px;cursor:pointer}
+.folderActions{display:flex;gap:8px;justify-content:center;width:100%;padding:0 10px 12px}.folderActions button{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:7px;padding:7px 3px;font:600 clamp(10px,1vw,13px) system-ui;cursor:pointer;background:#eef5ff;color:#173b62}.folderActions .folderDelete{background:#fff1f1;color:#9d2525;border-color:#efcaca}.folderTile:has(.folderActions) .folderOpen{height:auto;flex:1;min-height:0;padding-bottom:6px}.folderAdd{gap:12px;border:2px dashed #7b92b5;background:#f0f6ff}.folderBack{grid-column:1/-1;padding:10px 15px;border-radius:9px;cursor:pointer;background:#e7eef8;border:1px solid #b9c8dc;color:#18304c;font-weight:700}
+@media(max-width:650px){#libList:has(.folderTile){grid-template-columns:repeat(2,minmax(0,1fr))}.folderTile{font-size:14px}}
+</style><style>body.library-screen #commandPanel header > button#reorderSongs#reorderSongs#reorderSongs:not([hidden]){font:700 12px/1.35 system-ui,sans-serif!important;padding:10px!important;letter-spacing:0!important}body.library-screen #commandPanel header > #reorderSongs:not([hidden])::before{content:"🔢 ";font-size:13px}</style><style>body.library-screen #commandPanel header > #organizeSongs#organizeSongs#organizeSongs:not([hidden]){display:block!important;order:3!important;width:100%;padding:10px;text-align:left;background:#175b8e;color:#fff;border:2px solid #8ac7ed;border-radius:7px;font:700 12px system-ui!important}#organizeSongs[hidden]{display:none!important}#organizerOverlay[hidden]{display:none!important}#organizerOverlay{position:fixed;inset:0;z-index:99999;background:#0b1725ee;overflow:auto;padding:18px;color:white}#organizerOverlay .organizerPanel{max-width:900px;margin:auto;background:#152c43;padding:20px;border-radius:12px}#organizerOverlay .organizerRow{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #65809a;flex-wrap:wrap}#organizerOverlay .organizerRow span{flex:1;min-width:150px}#organizerOverlay button{padding:10px;font-size:16px}#organizerOverlay input{width:24px;height:24px}</style><style>/* Commandes de bibliotheque masquees pendant la lecture PDF */
+body:not(.library-screen) #commandPanel #reorderSongs,
+body:not(.library-screen) #commandPanel #refreshSongs,
+body:not(.library-screen) #commandPanel #organizeSongs {display:none!important;}
+</style>
+<style>.concertSelected{outline:3px solid #258c50;border-radius:10px}.concertPassage{display:inline-block;background:#176a43;color:white;border-radius:8px;padding:6px;font-weight:700}#concertShowAll{font:inherit;margin:5px;padding:8px;border-radius:8px}</style><style>/* Bouton concert visible uniquement dans la bibliotheque */
+body:not(.library-screen) #concertShowAll { display:none!important; }
+</style><style>/* Ancien bouton de selection retire de l interface */ body.library-screen #commandPanel header > #manageSongs{display:none!important}</style><style>/* Espacement uniforme des quatre commandes de bibliotheque */
+body.library-screen #commandPanel header > #full,
+body.library-screen #commandPanel header > #backFolders:not([hidden]),
+body.library-screen #commandPanel header > #reorderSongs:not([hidden]),
+body.library-screen #commandPanel header > #organizeSongs:not([hidden]) {margin-top:0!important;margin-bottom:7px!important;}
+body.library-screen #commandPanel header > #organizeSongs:not([hidden]) {margin-bottom:0!important;}
+</style><style>
+body.library-screen #commandPanel header > #saveConcert:not([hidden]){display:block!important;order:4!important;width:100%;margin:7px 0 0!important;padding:10px;text-align:left;background:#176247;color:white;border:2px solid #7bd1a4;border-radius:7px;font:700 12px system-ui,sans-serif!important}
+body:not(.library-screen) #saveConcert{display:none!important}
+</style><style>
+/* Override the restrictive library header filter with higher specificity. */
+body.library-screen #commandPanel header > button#saveConcert#saveConcert#saveConcert:not([hidden]) {display:block!important;visibility:visible!important;opacity:1!important;order:5!important;width:100%!important;margin:7px 0 0!important;position:static!important;}
+body:not(.library-screen) #commandPanel header > #saveConcert {display:none!important;}
+#saveConcert[hidden], body.library-screen #commandPanel header > #saveConcert[hidden] {display:none!important;visibility:hidden!important;}
+</style><style id="hide-back-folders-during-pdf">body:not(.library-screen) #commandPanel header > #backFolders{display:none!important;visibility:hidden!important;}</style><style id="reading-library-return-v1643">
+/* Lecture PDF uniquement : retour juste sous Plein ecran, ecart de 4 px. */
+body:not(.library-screen) #commandPanel header > #full {order:0!important;margin:0!important;}
+body:not(.library-screen) #commandPanel header > button#libraryBtn {order:1!important;margin:0!important;}
+body:not(.library-screen) #commandPanel header {}
+</style>
+<style id="central-button-spacing-v1645">
+/* REGLAGE UNIQUE DES ESPACEMENTS : modifier ces valeurs uniquement.
+   Bibliotheque / dossiers = 6px ; lecture PDF = 4px. */
+:root { --espacement-boutons: 6px; --espacement-lecture: 4px; }
+/* Les marges historiques ne doivent pas s'ajouter a l'ecart flex. */
+#commandPanel header { gap:var(--espacement-boutons)!important; row-gap:var(--espacement-boutons)!important; }
+body:not(.library-screen) #commandPanel header {
+  gap:var(--espacement-lecture)!important;row-gap:var(--espacement-lecture)!important;
+}
+#commandPanel header > button, #commandPanel header > label.pick {
+  margin-top:0!important;margin-bottom:0!important;
+}
+#commandPanel .controls, #commandPanel .controlSection, #commandPanel .pedals,
+#commandPanel #markerPanel, #commandPanel #markerPanel .marker-group {
+  gap:var(--espacement-boutons)!important;row-gap:var(--espacement-boutons)!important;
+}
+#commandPanel .controls button, #commandPanel .controls label.pick,
+#commandPanel .controlSection > button, #commandPanel .pedals > button,
+#commandPanel #markerPanel button {margin-top:0!important;margin-bottom:0!important;}
+/* Les anciennes regles utilisent des ID repetes : neutralisation ciblee. */
+body.library-screen #commandPanel header > button#full#full#full,
+body.library-screen #commandPanel header > button#backFolders#backFolders#backFolders:not([hidden]),
+body.library-screen #commandPanel header > button#reorderSongs#reorderSongs#reorderSongs:not([hidden]),
+body.library-screen #commandPanel header > button#organizeSongs#organizeSongs#organizeSongs:not([hidden]),
+body.library-screen #commandPanel header > button#saveConcert#saveConcert#saveConcert:not([hidden]) {
+  margin:0!important;
+}
+/* V1.6.47 : espacement uniforme des commandes en lecture PDF. */
+body:not(.library-screen) #commandPanel header {gap:6px!important;row-gap:6px!important;}
+body:not(.library-screen) #commandPanel header > button,
+body:not(.library-screen) #commandPanel header > label.pick,
+body:not(.library-screen) #commandPanel .controls > button,
+body:not(.library-screen) #commandPanel .controlSection > button,
+body:not(.library-screen) #commandPanel .pedals > button,
+body:not(.library-screen) #commandPanel #markerPanel > button {
+  margin-top:0!important;margin-bottom:0!important;
+}
+body:not(.library-screen) #commandPanel header > button#full#full#full,
+body:not(.library-screen) #commandPanel header > button#libraryBtn#libraryBtn#libraryBtn,
+body:not(.library-screen) #commandPanel header > button#nextSong#nextSong#nextSong,
+body:not(.library-screen) #commandPanel header > button#top#top#top {
+  margin:0!important;
+}
+body:not(.library-screen) #commandPanel .controls,
+body:not(.library-screen) #commandPanel .controlSection,
+body:not(.library-screen) #commandPanel .pedals,
+body:not(.library-screen) #commandPanel #markerPanel {gap:6px!important;row-gap:6px!important;}
+/* V1.6.49 - dimensions centralisees des boutons du panneau.
+   Reference : boutons de lecture valides en V1.6.47. */
+#commandPanel { --button-min-height:34px; --button-padding-y:8px; --button-padding-x:9px; --button-font-size:.8rem; }
+#commandPanel header > button:not(#manageSongs) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:var(--button-min-height)!important;
+  height:auto!important;
+  padding:var(--button-padding-y) var(--button-padding-x)!important;
+  font-size:var(--button-font-size)!important;
+  line-height:1.25!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+@media(max-width:600px) {
+  #commandPanel { --button-min-height:32px; --button-padding-y:7px; --button-padding-x:5px; --button-font-size:.7rem; }
+}
+/* Conserver le bouton de sauvegarde vert. */
+#commandPanel #save {background:#176247!important;border:2px solid #7bd1a4!important;color:#fff!important;}
+</style>
+</head><body class="library-screen"><button type="button" id="toggleControls" aria-label="Afficher ou masquer les commandes" aria-expanded="true" title="Afficher ou masquer les commandes">☰</button><div id="commandPanel"><header><strong>🎼 Pupitre musical</strong><button type="button" id="full">⛶ Plein écran</button><button type="button" id="backFolders" hidden>⬅ Revenir aux dossiers</button><button type="button" id="reorderSongs" hidden>Modifie la numérotation des partitions</button><label class="pick" style="display:none!important" aria-hidden="true">📂 Ajouter un dossier<input id="folder" type="file" webkitdirectory multiple></label><button type="button" id="refreshSongs" hidden>🔄 Actualiser les morceaux</button><input id="refreshFolder" type="file" webkitdirectory multiple hidden><button type="button" id="manageSongs" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button><button type="button" id="organizeSongs" hidden>☷ Préparer un concert</button><button type="button" id="saveConcert">💾 Sauvegarder le concert</button><button type="button" id="libraryBtn">📚 Retour à la liste de partitions</button><button type="button" id="nextSong">⏭ Morceau suivant</button><button type="button" id="top">Revenir en haut</button><button type="button" id="annotationMode">✏️ Ajouter des annotations</button><button type="button" id="markerMode">📍 Ajouter des repères</button><button type="button" id="markerBack">↩ Retour</button><div id="markerPanel"><section class="marker-group"><h3>📍 Repères de reprise</h3><div id="markerReprise"></div></section><section class="marker-group"><h3>🔵 Repères de défilement</h3><div id="markerScroll"></div></section></div><button type="button" id="annotationBack">↩ Retour</button><div id="annotationItems"><div id="inkPalette" role="group" aria-label="Couleur des annotations"><span>Couleur :</span><button type="button" class="ink-swatch" data-ink-color="#c51b26" aria-label="Rouge" aria-pressed="true" title="Rouge" style="background:#c51b26"></button><button type="button" class="ink-swatch" data-ink-color="#ffffff" aria-label="Blanc" aria-pressed="false" title="Blanc" style="background:#ffffff"></button><button type="button" class="ink-swatch" data-ink-color="#000000" aria-label="Noir" aria-pressed="false" title="Noir" style="background:#000000"></button></div><strong>Annotations</strong><div id="annotationList"></div></div></header>
+<div class="controls"><div class="pedals"><button type="button" id="left" class="pedal">🦶 Pédale gauche<small>Un appui = revenir au repère précédent</small></button><button type="button" id="right" class="pedal">🦶 Pédale droite<small>Un appui = descendre la partition</small></button></div><div><strong id="speedout">Déplacement : ½ de l’écran</strong><br><span class="info" id="runstate">Prêt à avancer</span></div><div class="info">Clavier / AirTurn mode 2 : ↑ = repère précédent, ↓ = avancer. Échap quitte le plein écran.</div><button type="button" id="concertMode">⚙️ Passer en mode Préparation</button><button type="button" id="mark">📍 Ajouter des repères de reprise : NON</button><div id="repriseNames" aria-label="Liste des reprises"></div><button type="button" id="undo">Supprimer le dernier repère rouge</button><button type="button" id="scrollMark">🔵 Ajouter des repères de défilement : NON</button><button type="button" id="scrollUndo">Supprimer le dernier repère bleu</button><div id="scrollNames"></div><div id="scrollMarkCount" class="info">0 repère(s) de défilement</div><label class="scrollSpeedControl" for="scrollSpeed"><span>Vitesse de défilement</span><output id="scrollSpeedValue" for="scrollSpeed" aria-live="polite">1,0 s</output><input type="range" id="scrollSpeed" min="500" max="1500" step="100" value="1000" aria-label="Vitesse de défilement, durée du déplacement en secondes"><span class="scrollSpeedLimits"><span>0,5 s</span><span>1,5 s</span></span></label><button type="button" id="save">💾 Sauvegarder les paramètres</button><button type="button" id="pdfContrast" aria-label="Changer le contraste des partitions">Contraste PDF : normal</button><button type="button" id="distance">Distance : ½ écran</button><span id="markcount" class="info">0 repère(s) de reprise</span><button type="button" id="stop">↺ Revenir en haut</button></div><div id="status" role="status" aria-live="polite">Initialisation hors ligne…</div><div id="partitionSummary" aria-live="polite" hidden></div></div><div id="library" hidden><h2>📚 Bibliothèque de partitions</h2><p id="libInfo">Ouvre un dossier pour afficher les partitions.</p>
 
 <div id="libList"></div></div><section id="selectionPage" hidden aria-label="Sélection des morceaux">
 <h2>Choisir les morceaux à afficher</h2>
@@ -574,37 +720,98 @@ const SONGS_KEY='pupitre-v19-selection';
 let visibleNames=null, draftNames=null;
 try{const saved=JSON.parse(localStorage.getItem(SONGS_KEY)||'null');if(Array.isArray(saved))visibleNames=new Set(saved.filter(x=>typeof x==='string').map(x=>x.toLowerCase()));}catch(e){}
 function songKey(f){return f.name.toLowerCase();}
-function visiblePDFs(){return allPDFs().filter(f=>visibleNames===null||visibleNames.has(songKey(f)));}
+const ORDER_KEY='pupitre-ordre-v1:';let reorderMode=false;
+function orderedPDFs(){const files=allPDFs();let order=[];try{order=JSON.parse(localStorage.getItem(ORDER_KEY+activeFolderId)||'[]');if(!Array.isArray(order))order=[];}catch(e){}const ranks=new Map(order.map((n,i)=>[n,i]));return files.sort((a,b)=>(ranks.has(songKey(a))?ranks.get(songKey(a)):Infinity)-(ranks.has(songKey(b))?ranks.get(songKey(b)):Infinity));}
+function visiblePDFs(){try{const raw=localStorage.getItem(SONGS_KEY+':'+activeFolderId);if(raw!==null){const v=JSON.parse(raw);visibleNames=Array.isArray(v)?new Set(v):null;}}catch(e){}const files=orderedPDFs().filter(f=>visibleNames===null||visibleNames.has(songKey(f)));let saved=[];try{saved=JSON.parse(localStorage.getItem('pupitre-affichage-v1:'+activeFolderId)||'[]');}catch(e){}if(!Array.isArray(saved))saved=[];const ranks=new Map(saved.map((k,i)=>[k,i]));return files.sort((a,b)=>(ranks.get(songKey(a))??Infinity)-(ranks.get(songKey(b))??Infinity));}
+function moveSong(from,to){const files=orderedPDFs(),old=files.findIndex(f=>songKey(f)===from),target=files.findIndex(f=>songKey(f)===to);if(old<0||target<0||old===target)return;const [item]=files.splice(old,1);files.splice(target,0,item);try{localStorage.setItem(ORDER_KEY+activeFolderId,JSON.stringify(files.map(songKey)));}catch(e){status.textContent='Impossible de sauvegarder l’ordre.';}renderLibrary();}
+let concertEditing=false,concertDraft=[],concertFolder=null;
+const concertOrderKey=id=>'pupitre-affichage-v1:'+id;
+
+// Export explicite de la preparation du concert et de la numerotation du dossier.
+const saveConcertButton=$('saveConcert');
+saveConcertButton.addEventListener('click',()=>{
+ if(!activeFolderId){status.textContent='Ouvre un dossier avant de sauvegarder le concert.';return;}
+ if(concertEditing){status.textContent='Termine la preparation du concert avant de sauvegarder.';return;}
+ try{
+  const readArray=key=>{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];};
+  const passage=readArray(concertOrderKey(activeFolderId));
+  const numerotation=readArray(ORDER_KEY+activeFolderId);
+  const selection=readArray(SONGS_KEY+':'+activeFolderId);
+  const folder=folderCatalog.find(f=>f.id===activeFolderId);
+  const data={format:'pupitre-concert',version:1,dossier:folder?.name||activeFolderId,
+   sauvegarde:new Date().toISOString(),concert:passage,selection,numerotation};
+  localStorage.setItem('pupitre-concert-sauvegarde:'+activeFolderId,JSON.stringify(data));
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='concert_'+(folder?.name||'dossier').replace(/[^a-z0-9_-]/gi,'_')+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  status.textContent='Concert et numerotation sauvegardes. Fichier JSON telecharge.';
+ }catch(e){status.textContent='Sauvegarde impossible : '+e.message;}
+});
+
+function showAllConcert(){if(!activeFolderId)return;localStorage.removeItem(SONGS_KEY+':'+activeFolderId);localStorage.removeItem(concertOrderKey(activeFolderId));visibleNames=null;concertEditing=false;renderLibrary();}
+$('organizeSongs').addEventListener('click',()=>{
+ if(!activeFolderId){status.textContent='Sélectionne un dossier avant de préparer un concert.';return;}
+ if(!concertEditing){
+  concertFolder=activeFolderId;concertEditing=true;concertDraft=[];
+  // Show every score for selection, without changing its original numbering.
+ }else{
+  if(!concertDraft.length){status.textContent='Sélectionne au moins une partition.';return;}
+  try{localStorage.setItem(SONGS_KEY+':'+activeFolderId,JSON.stringify(concertDraft));localStorage.setItem(concertOrderKey(activeFolderId),JSON.stringify(concertDraft));visibleNames=new Set(concertDraft);concertEditing=false;}
+  catch(e){status.textContent='Impossible de sauvegarder le concert.';return;}
+ }
+ renderLibrary();
+});
+$('reorderSongs').addEventListener('click',()=>{reorderMode=!reorderMode;$('reorderSongs').textContent=reorderMode?'Terminer la modification':'Modifie la numérotation des partitions';renderLibrary();});
 function drawSelection(){const box=$('selectionList');box.replaceChildren();for(const f of allPDFs().sort((a,b)=>a.name.localeCompare(b.name,'fr'))){const label=document.createElement('label'),check=document.createElement('input'),span=document.createElement('span');check.type='checkbox';check.checked=draftNames.has(songKey(f));span.textContent=f.name.replace(/\.pdf$/i,'');check.addEventListener('change',()=>{if(check.checked)draftNames.add(songKey(f));else draftNames.delete(songKey(f));});label.append(check,span);box.append(label);}}
-$('manageSongs').addEventListener('click',()=>{draftNames=visibleNames===null?new Set(allPDFs().map(songKey)):new Set(visibleNames);drawSelection();$('selectionPage').hidden=false;});
-$('closeSelection').addEventListener('click',()=>{visibleNames=new Set(draftNames);try{localStorage.setItem(SONGS_KEY,JSON.stringify([...visibleNames]));status.textContent='Sélection enregistrée sur cet appareil.';}catch(e){status.textContent='Impossible de mémoriser la sélection dans ce navigateur.';}$('selectionPage').hidden=true;renderLibrary();});
+$('manageSongs').addEventListener('click',()=>{if(!activeFolderId)return;draftNames=visibleNames===null?new Set(allPDFs().map(songKey)):new Set(visibleNames);drawSelection();$('selectionPage').hidden=false;});
+$('closeSelection').addEventListener('click',()=>{visibleNames=new Set(draftNames);try{localStorage.setItem(SONGS_KEY+':'+activeFolderId,JSON.stringify([...visibleNames]));status.textContent='Sélection enregistrée sur cet appareil.';}catch(e){status.textContent='Impossible de mémoriser la sélection dans ce navigateur.';}$('selectionPage').hidden=true;renderLibrary();});
 function concertKey(){return 'pupitre-v9-concert:'+folderFiles.filter(f=>/\.pdf$/i.test(f.name)).map(fileId).sort().join('|');}
 function saveConcert(){try{localStorage.setItem(concertKey(),JSON.stringify(concert));}catch(e){status.textContent='Liste de concert non enregistrée dans ce navigateur.';}}
-function showLibrary(){if(!folderFiles.length){status.textContent='Sélectionne d’abord un dossier de partitions.';return;}cancelMove();document.body.classList.add('library-screen');$('library').hidden=false;renderLibrary();}
+function showLibrary(){cancelMove();document.body.classList.add('library-screen');$('library').hidden=false;renderLibrary();}
 function hideLibrary(){$('library').hidden=true;document.body.classList.remove('library-screen');}
 function renderLibrary(){
+ const libraryHeading=document.querySelector('#library > h2');
+ if(libraryHeading){const selectedFolder=activeFolderId?folderCatalog.find(f=>f.id===activeFolderId):null;libraryHeading.textContent=selectedFolder?'📚 '+selectedFolder.name:'📚 Bibliothèque de partitions';}
+
+ document.querySelector('#commandPanel header > label.pick').hidden=!!activeFolderId; $('manageSongs').hidden=!activeFolderId; $('refreshSongs').hidden=!activeFolderId; $('backFolders').hidden=!activeFolderId; $('reorderSongs').hidden=!activeFolderId; $('organizeSongs').hidden=true; $('saveConcert').hidden=true;
+ if(!activeFolderId){concertEditing=false;reorderMode=false;$('reorderSongs').textContent='Modifie la numérotation des partitions';renderFolderTiles();return;}
  const list=$('libList');list.replaceChildren();
- const pdfs=visiblePDFs();
- $('libInfo').textContent='Bibliothèque : '+pdfs.length+' morceau(x) affiché(s) sur '+allPDFs().length+'. Touchez un carré pour ouvrir la partition.';
+ 
+ const pdfs=concertEditing?orderedPDFs():(reorderMode?orderedPDFs():visiblePDFs());
+ $('organizeSongs').hidden=allPDFs().length===0; $('saveConcert').hidden=$('organizeSongs').hidden; $('organizeSongs').textContent=concertEditing?'✅ Terminer la préparation':'🎵 Préparer un concert';
+ let allButton=document.getElementById('concertShowAll');
+ if(!allButton){allButton=document.createElement('button');allButton.type='button';allButton.id='concertShowAll';allButton.textContent='Afficher toutes les partitions';allButton.addEventListener('click',showAllConcert);$('organizeSongs').insertAdjacentElement('afterend',allButton);}
+ allButton.hidden=concertEditing||localStorage.getItem(SONGS_KEY+':'+activeFolderId)===null;
+ $('libInfo').textContent=(concertEditing?'Choisis les partitions dans l’ordre de passage. Touche à nouveau pour retirer. ':'')+'Bibliothèque : '+pdfs.length+' morceau(x) affiché(s) sur '+allPDFs().length+'. Touchez un carré pour ouvrir la partition.';
  for(let i=0;i<pdfs.length;i++){
   const f=pdfs[i],id=fileId(f);
   const tile=document.createElement('button');tile.type='button';tile.className='songTile';
   tile.setAttribute('aria-label','Ouvrir '+f.name.replace(/\.pdf$/i,''));
   const name=document.createElement('span');name.className='songName';name.textContent=f.name.replace(/\.pdf$/i,'');
   tile.append(name);
-  tile.addEventListener('click',()=>{selectedFile=id;hideLibrary();loadPDF(f,folderFiles);});
-  list.append(tile);
+  tile.addEventListener('click',()=>{if(concertEditing){const key=songKey(f),i=concertDraft.indexOf(key);if(i>=0)concertDraft.splice(i,1);else concertDraft.push(key);renderLibrary();return;}if(reorderMode)return;selectedFile=id;hideLibrary();loadPDF(f,folderFiles);});
+  const row=document.createElement('div');row.className='songRow';
+  const badge=document.createElement('span');badge.className='songNumber';badge.textContent=String(orderedPDFs().findIndex(p=>songKey(p)===songKey(f))+1);
+  row.append(badge,tile);if(concertEditing){const rank=concertDraft.indexOf(songKey(f));if(rank>=0){row.classList.add('concertSelected');const mark=document.createElement('span');mark.className='concertPassage';mark.textContent='Passage '+(rank+1);row.append(mark);}}list.append(row);
+  if(reorderMode){row.classList.add('reorderActive');row.dataset.song=songKey(f);row.draggable=true;
+   row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',row.dataset.song);e.dataTransfer.effectAllowed='move';});
+   row.addEventListener('dragover',e=>{e.preventDefault();});
+   row.addEventListener('drop',e=>{e.preventDefault();moveSong(e.dataTransfer.getData('text/plain'),row.dataset.song);});
+   let startY=null;row.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;startY=e.clientY;row.setPointerCapture(e.pointerId);});
+   row.addEventListener('pointerup',e=>{if(startY===null)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.songRow');if(el&&el!==row)moveSong(row.dataset.song,el.dataset.song);startY=null;});
+  }
  }
  if(!pdfs.length){const p=document.createElement('p');p.textContent='Aucun morceau sélectionné. Utilise « Choisir les morceaux affichés » pour en cocher.';list.append(p);}
 }
 
-$('libraryBtn').onclick=showLibrary;
+$('libraryBtn').onclick=()=>{showLibrary();};
 $('nextSong').onclick=()=>{const pdfs=visiblePDFs(),map=new Map(pdfs.map(f=>[fileId(f),f]));const index=concert.indexOf(selectedFile),next=concert.slice(index+1).find(id=>map.has(id));if(!next){status.textContent='Fin de la liste de concert, ou aucun morceau suivant.';return;}selectedFile=next;loadPDF(map.get(next),folderFiles);hideLibrary();};
 // Les PDF et JSON sont copiés dans IndexedDB. Le dossier original reste inchangé.
-const LIB_DB='pupitre-musical-v16', LIB_STORE='fichiers';
+const LIB_DB='pupitre-musical-v16-multidossiers', LIB_STORE='fichiers';
 function openLibraryDB(){return new Promise((resolve,reject)=>{
- const req=indexedDB.open(LIB_DB,1);
- req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(LIB_STORE))req.result.createObjectStore(LIB_STORE,{keyPath:'path'});};
+ const req=indexedDB.open(LIB_DB,2);
+ req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(LIB_STORE))req.result.createObjectStore(LIB_STORE,{keyPath:'path'});if(!req.result.objectStoreNames.contains('dossiers'))req.result.createObjectStore('dossiers',{keyPath:'id'});};
  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
 });}
 function restoreFile(rec){const f=new File([rec.blob],rec.name,{type:rec.type||'',lastModified:rec.lastModified});
@@ -614,20 +821,72 @@ async function readLibraryCache(){
  const tx=db.transaction(LIB_STORE,'readonly'),req=tx.objectStore(LIB_STORE).getAll();
  req.onsuccess=()=>resolve(req.result.map(restoreFile));req.onerror=()=>reject(req.error);
  });}finally{db.close();}}
+let activeFolderId=null,folderCatalog=[];
+function newFolderId(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));}
+function folderLabel(files){const rel=files.find(f=>f.webkitRelativePath)?.webkitRelativePath||'';return rel.split('/')[0]||'Nouveau dossier';}
+async function readFolders(){const db=await openLibraryDB();try{return await new Promise((resolve,reject)=>{const r=db.transaction('dossiers').objectStore('dossiers').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
+async function saveFolderName(id,name){const db=await openLibraryDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction('dossiers','readwrite');tx.objectStore('dossiers').put({id,name});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}finally{db.close();}}
+async function removeFolder(id){const db=await openLibraryDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction(['dossiers',LIB_STORE],'readwrite');tx.objectStore('dossiers').delete(id);const store=tx.objectStore(LIB_STORE);const req=store.openCursor();req.onsuccess=()=>{const c=req.result;if(c){if(c.key.startsWith(id+'/'))c.delete();c.continue();}};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}finally{db.close();}}
 async function importLibrary(files){
  const supported=files.filter(f=>/\.(pdf|json)$/i.test(f.name));
- if(!supported.some(f=>/\.pdf$/i.test(f.name)))throw Error('Aucun PDF trouvé parmi les fichiers sélectionnés.');
- const records=supported.map(f=>({path:f.webkitRelativePath||f.name,name:f.name,type:f.type,lastModified:f.lastModified,blob:f}));
+ if(!supported.some(f=>/\.pdf$/i.test(f.name)))throw Error('Aucun PDF dans le dossier.');
+ const id=newFolderId(),name=folderLabel(supported);
+ const records=supported.map(f=>({path:id+'/'+(f.webkitRelativePath||f.name),name:f.name,type:f.type,lastModified:f.lastModified,blob:f}));
  const db=await openLibraryDB();try{await new Promise((resolve,reject)=>{
- const tx=db.transaction(LIB_STORE,'readwrite'),store=tx.objectStore(LIB_STORE);
- // Remplacer la bibliothèque en une transaction atomique.
- store.clear();for(const rec of records)store.put(rec);
- tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('Écriture impossible'));
- tx.onabort=()=>reject(tx.error||Error('Import annulé'));
+ const tx=db.transaction([LIB_STORE,'dossiers'],'readwrite'),store=tx.objectStore(LIB_STORE);
+ tx.objectStore('dossiers').put({id,name});for(const rec of records)store.put(rec);
+ tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
  });}finally{db.close();}
- return supported;
+ folderCatalog.push({id,name});activeFolderId=id;selectionForFolder();
+ return records.map(restoreFile);
 }
-function displayLibrary(files){folderFiles=files;libraryMode='all';if(allPDFs().length)showLibrary();}
+function filesForFolder(id,files){return files.filter(f=>(f.webkitRelativePath||'').startsWith(id+'/'));}
+function selectionForFolder(){visibleNames=null;concert=[];}
+function enterFolder(id){activeFolderId=id;folderFiles=filesForFolder(id,allStoredFiles);selectionForFolder();showLibrary();}
+function renderFolderTiles(){
+ const list=$('libList');list.replaceChildren();$('libInfo').textContent='Dossiers de partitions';
+ for(const folder of [...folderCatalog].sort((a,b)=>a.name.localeCompare(b.name,'fr'))){
+ const wrap=document.createElement('div');wrap.className='folderTile';
+ const open=document.createElement('button');open.type='button';open.className='folderOpen';open.innerHTML='<span class="folderIcon">📁</span>';const title=document.createElement('span');title.textContent=folder.name;open.append(title);open.onclick=()=>enterFolder(folder.id);
+ const menu=document.createElement('button');menu.type='button';menu.className='folderMenu';menu.textContent='⋮';menu.setAttribute('aria-label','Options pour '+folder.name);
+ menu.onclick=async()=>{const action=prompt('Dossier : '+folder.name+'\nTape R pour renommer ou S pour supprimer.','R');if(!action)return;
+ if(action.trim().toUpperCase()==='R'){const name=prompt('Nouveau nom du dossier :',folder.name)?.trim();if(!name)return;folder.name=name;await saveFolderName(folder.id,name);renderLibrary();}
+ if(action.trim().toUpperCase()==='S'){if(!confirm('Supprimer définitivement « '+folder.name+' » et toutes ses partitions, annotations et paramètres de la bibliothèque ?\n\nLes fichiers sur votre ordinateur ne seront pas modifiés.'))return;await removeFolder(folder.id);folderCatalog=folderCatalog.filter(x=>x.id!==folder.id);allStoredFiles=allStoredFiles.filter(f=>!fileId(f).startsWith(folder.id+'/'));renderLibrary();}}
+ const actions=document.createElement('div');actions.className='folderActions';
+ const refresh=document.createElement('button');refresh.type='button';refresh.textContent='🔄 Actualiser';refresh.title='Rechoisir le dossier source pour ajouter les nouveaux PDF';
+ refresh.onclick=()=>{pendingRefreshFolderId=folder.id;$('refreshFolder').click();};
+ const del=document.createElement('button');del.type='button';del.className='folderDelete';del.textContent='🗑️ Supprimer';
+ del.onclick=async()=>{if(!confirm('Supprimer « '+folder.name+' » de la bibliothèque et ses données enregistrées ?\n\nLes fichiers sur votre appareil ne seront pas modifiés.'))return;await removeFolder(folder.id);folderCatalog=folderCatalog.filter(x=>x.id!==folder.id);allStoredFiles=allStoredFiles.filter(f=>!fileId(f).startsWith(folder.id+'/'));renderLibrary();};
+ actions.append(refresh,del);wrap.append(open,actions,menu);list.append(wrap);
+ }
+ const add=document.createElement('button');add.type='button';add.className='folderTile folderAdd';add.innerHTML='<span class="folderIcon">＋</span><span>Ajouter un dossier</span>';add.onclick=()=>$('folder').click();list.append(add);
+}
+let allStoredFiles=[];
+function displayLibrary(files){allStoredFiles=files;folderFiles=activeFolderId?filesForFolder(activeFolderId,files):[];libraryMode='all';showLibrary();}
+// Restauration du JSON de concert importe avec le dossier (independante de son ID interne).
+async function restoreImportedConcert(files, folderId){
+ const folder=folderCatalog.find(f=>f.id===folderId);
+ if(!folder)return false;
+ const jsonFiles=files.filter(f=>/\.json$/i.test(f.name));
+ const normalized=folder.name.replace(/[^a-z0-9_-]/gi,'_').toLowerCase();
+ const candidates=jsonFiles.filter(f=>f.name.toLowerCase()==='concert_'+normalized+'.json');
+ if(!candidates.length)return false;
+ const source=candidates.sort((a,b)=>(b.lastModified||0)-(a.lastModified||0))[0];
+ try{
+  const data=JSON.parse(await source.text());
+  if(data?.format!=='pupitre-concert'||data.version!==1)throw Error('format de concert non reconnu');
+  // Les cles internes des partitions sont des noms de fichier en minuscules.
+  // Accepter aussi les chemins relatifs et les majuscules du JSON exporte.
+  const available=new Set(files.filter(f=>/\.pdf$/i.test(f.name)).map(f=>songKey(f)));
+  const clean=arr=>Array.isArray(arr)?[...new Set(arr.filter(n=>typeof n==='string').map(n=>n.replace(/\\/g,'/').split('/').pop().trim().toLowerCase()).filter(n=>available.has(n)))]:[];
+  const passage=clean(data.concert),selection=clean(data.selection),numerotation=clean(data.numerotation);
+  localStorage.setItem(concertOrderKey(folderId),JSON.stringify(passage));
+  localStorage.setItem(SONGS_KEY+':'+folderId,JSON.stringify(selection.length?selection:passage));
+  localStorage.setItem(ORDER_KEY+folderId,JSON.stringify(numerotation));
+  localStorage.setItem('pupitre-concert-sauvegarde:'+folderId,JSON.stringify(data));
+  return true;
+ }catch(e){status.textContent='JSON de concert non restaure : '+e.message;return false;}
+}
 async function importSelectedFiles(input){
  const chosen=Array.from(input.files||[]);
  if(!chosen.length)return;
@@ -635,20 +894,40 @@ async function importSelectedFiles(input){
  try{
   const imported=await importLibrary(chosen);
   // Utiliser les fichiers originaux immédiatement, sans attendre une seconde lecture.
-  displayLibrary(imported);
-  status.textContent=allPDFs().length+' partition(s) enregistrée(s) sur cet appareil.';
+  allStoredFiles.push(...imported);selectionForFolder();
+  const concertRestored=await restoreImportedConcert(imported,activeFolderId);displayLibrary(allStoredFiles);
+  status.textContent=allPDFs().length+' partition(s) enregistrée(s) sur cet appareil.'+(concertRestored?' Concert JSON restauré.':'');
   if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
  }catch(err){status.textContent='Import non enregistré : '+err.message+'. Bibliothèque précédente conservée.';}
  input.value='';
 }
+
+// Actualisation explicite : le navigateur demande de rechoisir le dossier source.
+$('backFolders').addEventListener('click',()=>{if(!activeFolderId)return;activeFolderId=null;concertEditing=false;reorderMode=false;showLibrary();});
+let pendingRefreshFolderId=null;
+$('refreshSongs').addEventListener('click',()=>{if(activeFolderId){pendingRefreshFolderId=activeFolderId;$('refreshFolder').click();}});
+$('refreshFolder').addEventListener('change',async()=>{
+ const input=$('refreshFolder'),chosen=Array.from(input.files||[]).filter(f=>/\.pdf$/i.test(f.name));
+ input.value='';const id=pendingRefreshFolderId||activeFolderId;pendingRefreshFolderId=null;if(!id||!chosen.length)return;
+ const existing=new Set(filesForFolder(id,allStoredFiles).map(f=>(f.webkitRelativePath||'').slice(id.length+1)));
+ const added=chosen.filter(f=>!existing.has(f.webkitRelativePath||f.name));
+ if(!added.length){status.textContent='Aucun nouveau PDF dans le dossier sélectionné.';return;}
+ const records=added.map(f=>({path:id+'/'+(f.webkitRelativePath||f.name),name:f.name,type:f.type,lastModified:f.lastModified,blob:f}));
+ try{
+  const db=await openLibraryDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction(LIB_STORE,'readwrite');for(const rec of records)tx.objectStore(LIB_STORE).put(rec);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
+  allStoredFiles.push(...records.map(restoreFile));folderFiles=activeFolderId===id?filesForFolder(id,allStoredFiles):folderFiles;
+  if(visibleNames!==null){for(const f of added)visibleNames.add(songKey(f));localStorage.setItem(SONGS_KEY+':'+id,JSON.stringify([...visibleNames]));}
+  renderLibrary();status.textContent=added.length+' nouveau(x) PDF ajouté(s) au dossier.';
+ }catch(e){status.textContent='Actualisation impossible : '+e.message;}
+});
+
 $('folder').addEventListener('change',()=>importSelectedFiles($('folder')));
-$('mobileFiles').addEventListener('change',()=>importSelectedFiles($('mobileFiles')));
 
 // Réouverture automatique de la dernière bibliothèque après chaque démarrage.
 (async()=>{try{
- const cached=await readLibraryCache();
- if(cached.some(f=>/\.pdf$/i.test(f.name))){displayLibrary(cached);status.textContent=allPDFs().length+' partition(s) restaurée(s) depuis la mémoire locale.';}
- else status.textContent='Importe ton dossier de partitions une première fois.';
+ folderCatalog=await readFolders();const cached=await readLibraryCache();
+ if(cached.some(f=>/\.pdf$/i.test(f.name))){activeFolderId=null;displayLibrary(cached);status.textContent=allPDFs().length+' partition(s) restaurée(s) depuis la mémoire locale.';}
+ else {displayLibrary([]);status.textContent='Ajoute ton premier dossier de partitions.';}
 }catch(err){status.textContent='Mémoire locale indisponible : '+err.message+'. Importe un dossier pour cette session.';}})();
 async function restoreExternal(file,allFiles){
  const expected=jsonName(file.name).toLowerCase();
@@ -706,7 +985,7 @@ function fitPDFToWidth(){
 function schedulePDFFit(){clearTimeout(fitTimer);fitTimer=setTimeout(fitPDFToWidth,120);}
 window.addEventListener('resize',schedulePDFFit);
 document.addEventListener('fullscreenchange',schedulePDFFit);
-async function loadPDF(f,allFiles){stepIndex=0;$('distance').textContent='Distance : ½ écran';$('speedout').textContent='Déplacement : ½ de l’écran';pdfContrastIndex=0;updatePDFContrast();setScrollDuration(1000);currentFile=f;selectedFile=fileId(f);inkFileKey=null;inkRecords=[];generation++;const token=generation;busy=true;cancelMove();if(observer)observer.disconnect();slots=[];markers=[];scrollMarkers=[];document.getElementById('partitionSummary').hidden=true;setConcertMode(true);pages.replaceChildren();status.textContent='Préparation des pages…';docKey='pupitre-v6:'+f.name+':'+f.size+':'+f.lastModified;try{if(!core)throw Error('Moteur PDF indisponible');if(pdf)await pdf.destroy();pdf=await core.getDocument({data:new Uint8Array(await f.arrayBuffer()),useSystemFonts:true}).promise;detectedCrop=await detectAutoCrop(pdf,token);autoCrop={...detectedCrop,enabled:false};updateCropButton();if(token!==generation)return;view.scrollTop=0;lastPDFWidth=Math.max(1,view.clientWidth-getPDFHorizontalPadding());for(let n=1;n<=pdf.numPages;n++){if(token!==generation)return;const page=await pdf.getPage(n),base=page.getViewport({scale:1}),cropLeft=base.width*autoCrop.left,cropWidth=base.width*(1-autoCrop.left-autoCrop.right),scale=Math.max(.1,(view.clientWidth-getPDFHorizontalPadding())/cropWidth),vp=page.getViewport({scale}),el=document.createElement('div');el.className='pdfslot';el.dataset.page=String(n);el.style.cssText='width:'+(cropWidth*scale)+'px;height:'+vp.height+'px;max-width:100%;background:white;color:#333;flex-shrink:0';el.setAttribute('aria-label','Page '+n);pages.append(el);slots.push({number:n,el,scale,baseWidth:cropWidth,originalWidth:base.width,baseHeight:base.height,cropLeft,rendered:false,rendering:false});if(n%10===0)status.textContent='Préparation '+n+'/'+pdf.numPages;}try{const raw=JSON.parse(localStorage.getItem(docKey)||'[]');if(Array.isArray(raw))markers=raw.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name:''}));}catch(e){}busy=false;drawMarkers();observe();schedulePDFFit();const external=await restoreExternal(f,allFiles);if(!scrollMarkers.length){try{const blue=JSON.parse(localStorage.getItem('scroll:'+docKey)||'[]');if(Array.isArray(blue))scrollMarkers=blue.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1);}catch(e){}}drawMarkers();status.textContent='';}catch(err){busy=false;status.textContent='Erreur : '+err.message;}}
+async function loadPDF(f,allFiles){stepIndex=0;$('distance').textContent='Distance : ½ écran';$('speedout').textContent='Déplacement : ½ de l’écran';pdfContrastIndex=0;updatePDFContrast();setScrollDuration(1000);currentFile=f;selectedFile=fileId(f);inkFileKey=null;inkRecords=[];generation++;const token=generation;busy=true;cancelMove();if(observer)observer.disconnect();slots=[];markers=[];scrollMarkers=[];document.getElementById('partitionSummary').hidden=true;setConcertMode(true);pages.replaceChildren();status.textContent='Préparation des pages…';docKey='pupitre-v6:'+f.name+':'+f.size+':'+f.lastModified;try{if(!core)throw Error('Moteur PDF indisponible');if(pdf)await pdf.destroy();pdf=await core.getDocument({data:new Uint8Array(await f.arrayBuffer()),useSystemFonts:true}).promise;detectedCrop=await detectAutoCrop(pdf,token);autoCrop={...detectedCrop,enabled:true};updateCropButton();if(token!==generation)return;view.scrollTop=0;lastPDFWidth=Math.max(1,view.clientWidth-getPDFHorizontalPadding());for(let n=1;n<=pdf.numPages;n++){if(token!==generation)return;const page=await pdf.getPage(n),base=page.getViewport({scale:1}),cropLeft=base.width*autoCrop.left,cropWidth=base.width*(1-autoCrop.left-autoCrop.right),scale=Math.max(.1,(view.clientWidth-getPDFHorizontalPadding())/cropWidth),vp=page.getViewport({scale}),el=document.createElement('div');el.className='pdfslot';el.dataset.page=String(n);el.style.cssText='width:'+(cropWidth*scale)+'px;height:'+vp.height+'px;max-width:100%;background:white;color:#333;flex-shrink:0';el.setAttribute('aria-label','Page '+n);pages.append(el);slots.push({number:n,el,scale,baseWidth:cropWidth,originalWidth:base.width,baseHeight:base.height,cropLeft,rendered:false,rendering:false});if(n%10===0)status.textContent='Préparation '+n+'/'+pdf.numPages;}try{const raw=JSON.parse(localStorage.getItem(docKey)||'[]');if(Array.isArray(raw))markers=raw.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1).map(m=>({page:m.page,y:m.y,name:typeof m.name==='string'?m.name:''}));}catch(e){}busy=false;drawMarkers();observe();schedulePDFFit();const external=await restoreExternal(f,allFiles);if(!scrollMarkers.length){try{const blue=JSON.parse(localStorage.getItem('scroll:'+docKey)||'[]');if(Array.isArray(blue))scrollMarkers=blue.filter(m=>Number.isInteger(m.page)&&m.page>=1&&m.page<=slots.length&&Number.isFinite(m.y)&&m.y>=0&&m.y<=1);}catch(e){}}drawMarkers();status.textContent='';}catch(err){busy=false;status.textContent='Erreur : '+err.message;}}
 
 // Sur tablette tactile, privilégier la partition. Sur PC, garder les commandes visibles.
 const toggleControls=document.getElementById('toggleControls');
@@ -942,4 +1221,14 @@ $('libraryBtn').addEventListener('click',()=>markerSetMode(false));
 
 // Sortie du mode annotation lors du retour à la bibliothèque.
 $('libraryBtn').addEventListener('click',()=>inkSetMode(false));
-</script></body></html>
+
+
+</script>
+<style>
+#organizerRows .concertChoice{display:flex;align-items:center;gap:12px;width:100%;margin:5px 0;padding:12px;border:1px solid #a9b4bf;border-radius:9px;background:#fff;color:#172334;text-align:left;font:inherit;cursor:pointer;min-height:48px}
+#organizerRows .concertChoice[aria-pressed="true"]{background:#dff5e6;border:2px solid #18824a}
+#organizerRows .concertOriginal{display:inline-flex;align-items:center;justify-content:center;background:#23834a;color:white;border-radius:6px;min-width:36px;height:34px;font-weight:700}
+#organizerRows .concertRank{margin-left:auto;background:#174caa;color:#fff;padding:5px 9px;border-radius:7px;white-space:nowrap}
+#concertSelectionSummary{padding:8px 0;font-weight:600;line-height:1.6}
+</style>
+</body></html>
